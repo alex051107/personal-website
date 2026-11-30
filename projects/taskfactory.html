@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f3">
+  <meta name="theme-color" content="#f7f3eb">
   <title>TaskFactory — Zhenpeng Liu</title>
-  <meta name="description" content="I build and test tasks for AI agents and use the run records to see when a failure comes from the task, the scoring script or the agent.">
+  <meta name="description" content="I use TaskFactory to build and validate ExcelBench tasks. Its run records help show whether a failure came from the task, the scoring script or the agent.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/taskfactory.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
+  <link rel="stylesheet" href="../css/styles.css?v=1e2dcea">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,10 +27,10 @@
   <main class="section-shell catalog-shell" id="main">
     <header class="catalog-masthead catalog-case-head">
       <div>
-        <a class="case-back" href="./#benchmarks">← Benchmarks &amp; evaluation</a>
-        <p class="catalog-kicker">Public implementation</p>
+        <a class="case-back" href="excelbench.html">← ExcelBench A/B/C</a>
+        <p class="catalog-kicker">Task engine for ExcelBench</p>
         <h1>TaskFactory</h1>
-        <p>I build and test tasks for AI agents and use the run records to see when a failure comes from the task, the scoring script or the agent.</p>
+        <p>I use TaskFactory to build and validate ExcelBench tasks. Its run records help show whether a failure came from the task, the scoring script or the agent.</p>
         <nav class="catalog-jumps" aria-label="Case study contents"><a class="portfolio-link" href="#example">What a task looks like</a><a class="portfolio-link" href="#harness">What happens when a call times out</a><a class="portfolio-link" href="#learning">A practical RSI question</a></nav>
       </div>
       <figure><img src="../images/project-visuals/taskfactory-portfolio.webp" alt="Concept artwork of a task production line with a blind-review station and a returning rail" width="1200" height="800" decoding="async"></figure>
@@ -48,7 +48,7 @@
     <section class="catalog-note" id="harness"><h2>What happens when a call times out</h2><div><p>The agent harness is the software around the model that manages tools, state and limits. TaskFactory stores a checkpoint so it can resume after an interruption. It also records a paid call before sending it, so a worker can tell what has already been attempted.</p><p>If the provider may have processed a call before the timeout, the run waits for reconciliation. A retry could otherwise duplicate the charge or give the same benchmark attempt two different answers.</p></div></section>
     <section class="catalog-note" id="learning"><h2>A practical RSI question</h2><div><p>For recursive self-improvement (RSI), I’m interested in whether evidence from one run can improve later runs. TaskFactory records the failure and can propose a reusable hint. The hint is checked on several tasks and needs human approval. Each new run records the exact hint version it used. The blind reviewer works from the task files alone.</p><p>The public tests check these rules on synthetic cases. To measure improvement, I would compare the same agent with and without approved hints on task families kept out of hint development, under the same budget. I would track score gains, whether hints leak answers and whether the system rejects valid hard tasks. This experiment would measure changes to the workflow around the model.</p></div></section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
-      <div><h2 id="evidence-title">Evidence</h2><p>In a separate spreadsheet study, I audited scoring behavior across 432 saved workbook submissions. After fixes to how the scorer read layouts and located evidence, 83 submissions moved from zero to a positive score. Those scores came from rechecking the same files.</p></div>
+      <div><h2 id="evidence-title">Evidence</h2><p>In a related ExcelBench scoring audit, I checked scoring behavior across 432 saved workbook submissions. After fixes to how the scorer read layouts and located evidence, 83 submissions moved from zero to a positive score. Those scores came from rechecking the same files.</p></div>
       <div><h2>Scope</h2><p>The score changes measure the effect of a scorer repair on saved submissions. The public engine demonstrates execution and lesson-review rules with synthetic fixtures.</p></div>
     </section>
     <footer class="catalog-sources">

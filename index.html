@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zhenpeng Liu — AI Evaluation &amp; Scientific Software</title>
   <meta name="description" content="Zhenpeng Liu builds AI benchmarks, scoring tools, and scientific software at UNC Chapel Hill.">
-  <meta name="theme-color" content="#f6f7f3">
+  <meta name="theme-color" content="#f7f3eb">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/">
@@ -53,7 +53,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=4f9f70b">
+  <link rel="stylesheet" href="css/styles.css?v=1e2dcea">
   <script defer src="js/vendor/gsap.min.js?v=3c73d76"></script>
   <script defer src="js/vendor/anime.umd.min.js?v=6c1a3ca"></script>
   <script type="module" src="js/hero-station.js?v=d2ad4e7"></script>
@@ -81,41 +81,19 @@
     <section class="index-opening" id="top" aria-labelledby="intro-title">
       <div class="section-shell index-opening__grid">
         <div class="index-opening__copy">
-          <figure class="index-opening__portrait">
-            <div class="index-opening__portrait-frame">
-              <img src="images/portrait-editorial-v7.webp" alt="Portrait of Zhenpeng Liu" width="960" height="1200" decoding="async">
-            </div>
-            <figcaption><strong>Zhenpeng Liu</strong><span>Computer Science &amp; Biology · UNC Chapel Hill</span></figcaption>
-          </figure>
-          <h1 id="intro-title">AI agents <span>you can test.</span></h1>
-          <p class="index-opening__lede">I build the software around AI agents, from tool access and failure records to the benchmarks used to test them.</p>
+          <h1 id="intro-title">Zhenpeng Liu</h1>
+          <p class="index-opening__lede">I build and evaluate AI agents for work people need to verify.</p>
+          <p class="index-opening__scope">I work on what happens around the model: which tools an agent can use, how it recovers from a failed run, and how to tell whether its output is right.</p>
           <div class="portfolio-actions">
             <a class="portfolio-primary" href="#work">See selected work <span aria-hidden="true">↓</span></a>
             <a class="portfolio-link" href="#approach">How I design agents <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="opening-proof" aria-labelledby="opening-proof-title">
-          <figcaption>
-            <strong id="opening-proof-title">TaskFactory</strong>
-            <a href="projects/taskfactory.html#example">Read the example <span aria-hidden="true">→</span></a>
-          </figcaption>
-          <div class="opening-proof__example">
-            <table>
-              <caption>Example · Check a net sales calculation</caption>
-              <tbody>
-                <tr><th scope="row">Order total</th><td>$100.00</td></tr>
-                <tr><th scope="row">Refund</th><td>−$20.00</td></tr>
-                <tr class="opening-proof__result"><th scope="row">Expected net sales</th><td>$80.00</td></tr>
-              </tbody>
-            </table>
+        <figure class="index-opening__portrait">
+          <div class="index-opening__portrait-frame">
+            <img src="images/portrait-editorial-v7.webp" alt="Portrait of Zhenpeng Liu" width="960" height="1200" decoding="async" fetchpriority="high">
           </div>
-          <div class="opening-proof__audit">
-            <a href="projects/workbook-scorer-audit.html">Published scoring audit <span aria-hidden="true">↗</span></a>
-            <dl>
-              <div><dt>Submissions audited</dt><dd>432</dd></div>
-              <div><dt>Zero scores corrected</dt><dd>83</dd></div>
-            </dl>
-          </div>
+          <figcaption><span lang="zh-Hans">刘振鹏</span><span>Chapel Hill, NC</span></figcaption>
         </figure>
       </div>
     </section>
@@ -127,22 +105,14 @@
       </div>
       <div class="portfolio-projects">
         <article class="portfolio-project portfolio-project--feature">
-          <a class="portfolio-project__link" href="projects/taskfactory.html" aria-labelledby="portfolio-taskfactory-title">
-            <img src="images/project-visuals/taskfactory-portfolio.webp" alt="Concept artwork of a task production line with a returning review rail" width="1200" height="800" loading="lazy" decoding="async">
+          <a class="portfolio-project__link" href="projects/excelbench.html" aria-labelledby="portfolio-excelbench-title">
+            <img src="images/project-visuals/excelbench-portfolio.webp" alt="Concept artwork of three types of source material entering a workbook inspection station" width="1200" height="800" loading="lazy" decoding="async">
             <div class="portfolio-feature-copy">
-              <p class="portfolio-project__field">Agent evaluation</p>
-              <h3 id="portfolio-taskfactory-title">TaskFactory <span aria-hidden="true">→</span></h3>
-              <p>A correct workbook can get a zero if the scorer looks in the wrong place. I worked on finding these errors and tracing each failure to the task, the scorer, or the agent.</p>
+              <p class="portfolio-project__field">AI evaluation</p>
+              <h3 id="portfolio-excelbench-title">ExcelBench A/B/C</h3>
+              <p>I build tasks that test whether an agent can use source records to produce a workbook someone else can check. TaskFactory is the task-building and validation system behind that work.</p>
               <span class="portfolio-feature-link">Read the case study <span aria-hidden="true">→</span></span>
             </div>
-          </a>
-        </article>
-        <article class="portfolio-project">
-          <a class="portfolio-project__link" href="projects/excelbench.html" aria-labelledby="portfolio-excelbench-title">
-            <img src="images/project-visuals/excelbench-portfolio.webp" alt="Concept artwork of three source materials entering a workbook inspection station" width="1200" height="800" loading="lazy" decoding="async">
-            <p class="portfolio-project__field">Spreadsheet-agent evaluation</p>
-            <h3 id="portfolio-excelbench-title">ExcelBench A/B/C <span aria-hidden="true">↗</span></h3>
-            <p>Can an agent turn financial statements, regulations and source documents into a workbook someone else can check?</p>
           </a>
         </article>
         <article class="portfolio-project">
@@ -193,7 +163,7 @@
         </article>
         <article>
           <h3>Recursive self-improvement (RSI)</h3>
-          <p>I’m interested in whether an agent can learn from its own runs. TaskFactory can turn a failure into a proposed hint. The hint is tested across tasks and reviewed by a person before a later run can use it.</p>
+          <p>I’m interested in whether an agent can learn from its own runs. In ExcelBench, TaskFactory can turn a failure into a proposed hint. The hint is tested across tasks and reviewed by a person before a later run can use it.</p>
           <a class="portfolio-link" href="projects/taskfactory.html#learning">See the learning loop <span aria-hidden="true">→</span></a>
         </article>
         <article>

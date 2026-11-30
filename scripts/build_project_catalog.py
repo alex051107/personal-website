@@ -37,7 +37,7 @@ def document(title: str, description: str, canonical: str, content: str, css: st
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f3">
+  <meta name="theme-color" content="#f7f3eb">
   <title>{escape(title)} — Zhenpeng Liu</title>
   <meta name="description" content="{escape(description)}">
   <link rel="canonical" href="{escape(canonical)}">
@@ -83,7 +83,7 @@ def render_index(catalog: list[dict], css: str) -> str:
             <h3><a href="{escape(destination(case))}"><span>{escape(case["title"])}</span><span aria-hidden="true">→</span></a></h3>
             <p>{escape(case["summary"])}</p>
           </article>'''
-            for case in catalog if case["group"] == key
+            for case in catalog if case["group"] == key and not case.get("parent")
         ]
         sections.append(f'''    <section class="catalog-section" id="{key}" aria-labelledby="{key}-title">
       <header class="portfolio-section-head">
@@ -109,11 +109,13 @@ def render_index(catalog: list[dict], css: str) -> str:
     return document("All projects", description, BASE + "projects/", content, css)
 
 
-def render_case(case: dict, css: str) -> str:
+def render_case(case: dict, css: str, parent: dict | None) -> str:
     subject = escape(case["title"])
     label = escape(case["status"])
     group = case["group"]
     summary = escape(case["summary"])
+    back_url = destination(parent) if parent else f"./#{group}"
+    back_label = parent["title"] if parent else GROUPS[group]
     picture = ""
     if case.get("image"):
         filename, alt, width, height = case["image"]
@@ -146,7 +148,7 @@ def render_case(case: dict, css: str) -> str:
     )
     content = f'''    <header class="catalog-masthead catalog-case-head">
       <div>
-        <a class="case-back" href="./#{group}">← {escape(GROUPS[group])}</a>
+        <a class="case-back" href="{escape(back_url)}">← {escape(back_label)}</a>
         <p class="catalog-kicker">{label}</p>
         <h1>{subject}</h1>
         <p>{summary}</p>
@@ -193,7 +195,12 @@ def main() -> int:
     slugs = [case["slug"] for case in catalog]
     if len(slugs) != len(set(slugs)) or any(not re.fullmatch(r"[a-z0-9-]+", slug) for slug in slugs):
         raise ValueError("Project slugs must be distinct lowercase URL segments.")
+    by_slug = {case["slug"]: case for case in catalog}
     for case in catalog:
+        if case.get("parent") and (
+            case["parent"] not in by_slug or by_slug[case["parent"]].get("parent")
+        ):
+            raise ValueError(f'Expected a top-level parent for {case["slug"]}')
         if case["group"] not in GROUPS:
             raise ValueError(f'Unknown project category for {case["slug"]}')
         if not case.get("existing") and (
@@ -206,7 +213,7 @@ def main() -> int:
         ROOT / "sitemap.xml": render_sitemap(catalog),
     }
     output.update({
-        ROOT / "projects" / destination(case): render_case(case, css)
+        ROOT / "projects" / destination(case): render_case(case, css, by_slug.get(case.get("parent")))
         for case in catalog if not case.get("existing")
     })
     stale = []

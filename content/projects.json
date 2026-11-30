@@ -2,9 +2,10 @@
   {
     "slug": "taskfactory",
     "group": "benchmarks",
+    "parent": "excelbench",
     "title": "TaskFactory",
-    "status": "Public implementation",
-    "summary": "I build and test tasks for AI agents and use the run records to see when a failure comes from the task, the scoring script or the agent.",
+    "status": "Task engine for ExcelBench",
+    "summary": "I use TaskFactory to build and validate ExcelBench tasks. Its run records help show whether a failure came from the task, the scoring script or the agent.",
     "steps": [
       [
         "Pick a rule worth testing",
@@ -23,7 +24,7 @@
         "Save the exact task and scorer versions. Use the run to decide whether to revise the rule, the scorer or the task files."
       ]
     ],
-    "evidence": "In a separate spreadsheet study, I audited scoring behavior across 432 saved workbook submissions. After fixes to how the scorer read layouts and located evidence, 83 submissions moved from zero to a positive score. Those scores came from rechecking the same files.",
+    "evidence": "In a related ExcelBench scoring audit, I checked scoring behavior across 432 saved workbook submissions. After fixes to how the scorer read layouts and located evidence, 83 submissions moved from zero to a positive score. Those scores came from rechecking the same files.",
     "scope": "The score changes measure the effect of a scorer repair on saved submissions. The public engine demonstrates execution and lesson-review rules with synthetic fixtures.",
     "links": [
       [
@@ -81,7 +82,7 @@
     "group": "benchmarks",
     "title": "ExcelBench A/B/C",
     "status": "Public example",
-    "summary": "Evaluates spreadsheet agents across three separate tracks covering calculations, data analysis and turning documents into workbooks.",
+    "summary": "Tests whether an AI agent can build a workbook someone else can verify. The three tracks cover financial modeling, data analysis and turning documents into workbooks.",
     "steps": [
       [
         "Choose the task family",
@@ -89,11 +90,11 @@
       ],
       [
         "Define the workbook to submit",
-        "Define expected formulas, tables, provenance, units, and output format for the selected track."
+        "Specify the formulas, tables, units and source references the finished workbook needs."
       ],
       [
         "Score the workbook",
-        "Run deterministic checks on the answer and review criteria that require semantic judgment."
+        "Use TaskFactory to check the scoring rules against correct workbooks and workbooks with plausible mistakes. Send judgments the script cannot make to review."
       ],
       [
         "Inspect the run",
@@ -106,6 +107,10 @@
       [
         "Public task packages and recorded scores",
         "https://github.com/alex051107/office-demo-20261023"
+      ],
+      [
+        "TaskFactory · Task design, validation and the learning loop",
+        "taskfactory.html"
       ],
       [
         "Track A · Modeling",
