@@ -30,11 +30,8 @@
   };
 
   const prepareReveals = () => {
-    const opening = document.querySelector(".index-opening");
-    opening?.classList.add("motion-opening");
     const targets = [
       ...document.querySelectorAll("[data-reveal]"),
-      opening,
       document.querySelector(".decision-matrix"),
       ...document.querySelectorAll(".project-spread__header"),
       ...document.querySelectorAll(".project-story__visual"),

@@ -7,11 +7,11 @@ path, asset inventory, validation commands, and publication boundaries.
 
 ## Architecture
 
-The site intentionally uses semantic HTML, a portable `tokens.css`, one shared page stylesheet, and local progressive-enhancement JavaScript. Onest and Geist Mono are self-hosted so the personal and technical type roles stay consistent across operating systems. Anime.js 4.5.0 draws four finite SVG project traces. ScrollMagic 2.0.8, Lottie Web 5.13.0, and GSAP 3.15.0 support existing scene, semantic-glyph, and state transitions; VueUse Motion and React Spring patterns are adapted in vanilla JavaScript so the static site does not ship Vue or React solely for animation. Three.js 0.185.1 loads the Exploded Scientific Agent Harness from eight compressed same-origin GLBs. The site still requires no package manager or build step at runtime and makes no third-party runtime requests. Sources and licenses are recorded in `THIRD_PARTY_NOTICES.md`.
+The site intentionally uses semantic HTML, a portable `tokens.css`, one shared page stylesheet, and local progressive-enhancement JavaScript. Instrument Serif, Instrument Sans, Onest, and Geist Mono are self-hosted so the personal and technical type roles stay consistent across operating systems. Anime.js 4.5.0 draws four finite SVG project traces. ScrollMagic 2.0.8, Lottie Web 5.13.0, and GSAP 3.15.0 support existing scene, semantic-glyph, and state transitions; VueUse Motion and React Spring patterns are adapted in vanilla JavaScript so the static site does not ship Vue or React solely for animation. Three.js 0.185.1 loads the Exploded Scientific Agent Harness from eight compressed same-origin GLBs. The site still requires no package manager or build step at runtime and makes no third-party runtime requests. Sources and licenses are recorded in `THIRD_PARTY_NOTICES.md`.
 
 The stylesheet and local application-script URLs carry fingerprints derived from their Git blob contents. This prevents a browser or CDN from combining a newly deployed HTML layout with older cached CSS or JavaScript. The validator fails when a required fingerprint is stale.
 
-The home page follows a Narrative Workflow. The personal masthead establishes authorship; the 3D Agent Harness demonstrates one complete decision route; the AI × Science chain and comparison matrix explain the shared grammar; four project-specific scroll stories then show their own inputs, operators, gates, receipts, human authority, and limits. The shared `AGENT / MODEL / TOOL / RULE / STATE / HUMAN` labels separate orchestration, model work, deterministic execution, authority, and records. Only Dynamics Atlas is labelled as an Agent sidecar; CarePlan remains a controlled AI worker and HSP90 remains scientific ML evaluation.
+The home page starts with a personal masthead and a visual index linking directly to four case studies. The profile and research context precede the interactive demos, where the 3D Agent Harness, comparison matrix, and four scroll stories show inputs, checks, stop paths, receipts, and review authority. The shared `AGENT / MODEL / TOOL / RULE / STATE / HUMAN` labels identify the roles in those walkthroughs. Dynamics Atlas uses an Agent sidecar, CarePlan is a controlled AI worker, and HSP90 is a scientific ML evaluation.
 
 The visual direction is a warm scientific editorial dossier: paper, carbon ink, muted brass signals, square geometry, and named OKLCH tokens. It deliberately avoids blue-black, purple, neon gradients, robot or brain symbols, and generic AI-SaaS backgrounds. The home station is the one bounded particle and 3D exception: a generated protein-form mesh sits inside a tactile Agent Harness, while semantic HTML names Contract, Locator Agent, registered Tool, six Gates, DecisionTrace + RunReceipt, Human, and Result. The unchanged real portrait appears once at the right of the opening on wide screens and remains in its original color without grayscale, blend modes, face regeneration, or skin-tone filters. Every earlier project image remains in the repository.
 
@@ -30,10 +30,10 @@ A backend should be added only when a real capability requires durable state, au
 
 The home page supports a quick 60–90 second orientation and a deeper two-to-three-minute project scan:
 
-1. personal masthead and an interactive PASS/BLOCK Agent Harness;
-2. explicit AI for Science grammar and a four-project decision matrix;
-3. four project-specific scroll stories with visible stop paths and receipts;
-4. research context, profile, and contact. Interaction sources and licenses live in repository documentation rather than a public effect scorecard.
+1. personal masthead and a visual index of four case studies;
+2. profile, current research, and collaboration interests;
+3. the interactive PASS/BLOCK Agent Harness, four-project decision matrix, and project walkthroughs;
+4. contact. Interaction sources and licenses live in repository documentation rather than a public effect scorecard.
 
 The four deeper pages serve different kinds of evidence instead of forcing every project into one template:
 

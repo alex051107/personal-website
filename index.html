@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://alex051107.github.io/personal-website/images/og-card.jpg">
   <meta name="twitter:image:alt" content="Zhenpeng Liu portfolio for AI for Science and evidence systems">
 
-  <link rel="preload" href="fonts/Onest-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
   <script type="application/ld+json">
   {
@@ -52,14 +52,14 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=e2f5e62">
+  <link rel="stylesheet" href="css/styles.css?v=80044ef">
   <script defer src="js/vendor/gsap.min.js?v=3c73d76"></script>
   <script defer src="js/vendor/anime.umd.min.js?v=6c1a3ca"></script>
   <script type="module" src="js/hero-station.js?v=d2ad4e7"></script>
-  <script defer src="js/site-motion.js?v=455b717"></script>
+  <script defer src="js/site-motion.js?v=a5743fd"></script>
   <script defer src="js/project-films.js?v=e3c2a12"></script>
 </head>
-<body>
+<body class="portfolio-home">
   <div class="page-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -77,39 +77,152 @@
   </header>
 
   <main id="main">
-    <section class="index-opening" id="top">
-      <div class="section-shell">
-        <p class="index-opening__identity">Biology + Computer Science at UNC Chapel Hill</p>
-        <div class="index-opening__grid">
-          <h1>Hi, I’m <span>Zhenpeng.</span></h1>
-          <div class="index-opening__copy">
-            <p class="index-opening__lede">I build software that helps scientific teams find evidence, compare molecular data, and see when an AI result needs a human decision.</p>
-            <p class="index-opening__scope">My recent work moves between molecular simulations, scientific ML, and the backend systems that keep evidence and decisions traceable.</p>
-            <p class="index-opening__meta">Based in Chapel Hill, North Carolina · Expected May 2028</p>
-            <div class="text-links" aria-label="Profile links">
-              <a href="https://github.com/alex051107" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="https://github.com/alex051107/projects" target="_blank" rel="noopener noreferrer">Project index ↗</a>
-              <a href="https://linkedin.com/in/zhenpeng-liu" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            </div>
+    <section class="index-opening" id="top" aria-labelledby="intro-title">
+      <div class="section-shell index-opening__grid">
+        <div class="index-opening__copy">
+          <p class="index-opening__identity">Scientific software &amp; AI</p>
+          <h1 id="intro-title">Zhenpeng Liu</h1>
+          <p class="index-opening__lede">I build software for finding scientific evidence and comparing molecular data.</p>
+          <p class="index-opening__meta">Computer Science &amp; Biology · UNC Chapel Hill</p>
+          <div class="portfolio-actions">
+            <a class="portfolio-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+            <a class="portfolio-link" href="https://github.com/alex051107" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
-          <figure class="index-opening__portrait">
-            <div class="index-opening__portrait-frame">
-              <img src="images/portrait-edge-clean-v5.png" alt="Portrait of Zhenpeng Liu" width="768" height="1024" fetchpriority="high" decoding="async">
-            </div>
-            <figcaption><span>Zhenpeng Liu / 刘振鹏</span><span>Chapel Hill, 2026</span></figcaption>
-          </figure>
         </div>
+        <figure class="index-opening__portrait">
+          <div class="index-opening__portrait-frame">
+            <img src="images/portrait-edge-clean-v5.png" alt="Portrait of Zhenpeng Liu" width="768" height="1024" fetchpriority="high" decoding="async">
+          </div>
+          <figcaption><span>Zhenpeng Liu / 刘振鹏</span><span>Chapel Hill, NC</span></figcaption>
+        </figure>
+      </div>
+    </section>
 
+    <section class="portfolio-work section-shell" id="work" aria-labelledby="work-title">
+      <div class="portfolio-section-head">
+        <h2 id="work-title">Selected work</h2>
+        <a class="portfolio-link" href="https://github.com/alex051107/projects" target="_blank" rel="noopener noreferrer">Public project index <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="portfolio-projects">
+        <article class="portfolio-project">
+          <a class="portfolio-project__link" href="research/dynamics-atlas.html" aria-labelledby="portfolio-dynamics-title">
+            <img src="images/project-visuals/dynamics-atlas-index-v4.webp" alt="Concept illustration of two molecular data paths meeting at a series of gates" width="1200" height="800" loading="lazy" decoding="async">
+            <p class="portfolio-project__field">Research engineering</p>
+            <h3 id="portfolio-dynamics-title">Dynamics Atlas <span aria-hidden="true">↗</span></h3>
+            <p>Checking whether two molecular datasets can support the same analysis.</p>
+          </a>
+        </article>
+        <article class="portfolio-project">
+          <a class="portfolio-project__link" href="research/ligamd-pkoff.html" aria-labelledby="portfolio-hsp90-title">
+            <img src="images/project-visuals/hsp90-ligamd-index-v4.webp" alt="Concept illustration of three simulation replicas feeding one evaluation unit" width="1200" height="800" loading="lazy" decoding="async">
+            <p class="portfolio-project__field">Molecular simulation &amp; ML</p>
+            <h3 id="portfolio-hsp90-title">HSP90 / LiGaMD <span aria-hidden="true">↗</span></h3>
+            <p>Turning simulation replicas into features for evaluating models against experimental pKoff.</p>
+          </a>
+        </article>
+        <article class="portfolio-project">
+          <a class="portfolio-project__link" href="projects/evidenceops.html" aria-labelledby="portfolio-evidence-title">
+            <img src="images/project-visuals/evidenceops-index-v4.webp" alt="Concept illustration of a source document passing through a sequence of evidence checks" width="1200" height="800" loading="lazy" decoding="async">
+            <p class="portfolio-project__field">AI evidence engineering</p>
+            <h3 id="portfolio-evidence-title">EvidenceOps <span aria-hidden="true">↗</span></h3>
+            <p>Tracing a scientific claim back to the passage that supports it.</p>
+          </a>
+        </article>
+        <article class="portfolio-project">
+          <a class="portfolio-project__link" href="projects/careplan.html" aria-labelledby="portfolio-careplan-title">
+            <img src="images/project-visuals/careplan-index-v4.webp" alt="Concept illustration of a draft moving through review stations to a human decision" width="1200" height="800" loading="lazy" decoding="async">
+            <p class="portfolio-project__field">Backend workflow</p>
+            <h3 id="portfolio-careplan-title">CarePlan <span aria-hidden="true">↗</span></h3>
+            <p>A prototype that routes AI-generated drafts from synthetic cases to human review.</p>
+          </a>
+        </article>
+      </div>
+      <div class="portfolio-work__demos">
+        <p>See how the systems behave when a check passes or stops the workflow.</p>
+        <a class="portfolio-link" href="#demo">Explore the interactive demos <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="about section-shell" id="about" aria-labelledby="about-title">
+      <div class="profile-layout">
+        <div class="profile-copy">
+          <h2 id="about-title">About me</h2>
+          <p>I study Biology and Computer Science at UNC Chapel Hill. I’m interested in the engineering behind scientific decisions: what the data supports, what the software can check, and where people need to review the result.</p>
+          <p>At UNC’s Miao Lab, I analyze LiGaMD trajectories and evaluate models against experimental pKoff measurements. I also contribute to Dynamics Atlas, a research collaboration examining whether different molecular datasets support the same analysis.</p>
+          <p class="profile-copy__ownership">I use AI-assisted coding during implementation. For the components described here as my work, I define the problem, choose the architecture, review failures, and interpret the recorded results. Lab and collaboration context is identified separately.</p>
+
+          <a class="portfolio-link" href="https://linkedin.com/in/zhenpeng-liu" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="profile-list">
+          <div>
+            <dt>Education</dt>
+            <dd>UNC Chapel Hill<br>Biology + Computer Science<br>Expected May 2028</dd>
+          </div>
+          <div>
+            <dt>Current research</dt>
+            <dd>UNC Miao Lab<br>LiGaMD · experimental pKoff<br>Scientific workflow validation</dd>
+          </div>
+          <div>
+            <dt>Engineering focus</dt>
+            <dd>Backend AI applications<br>Failure handling<br>Evaluation design</dd>
+          </div>
+          <div>
+            <dt>Core toolkit</dt>
+            <dd>Python · SQL · FastAPI<br>Django · PostgreSQL · Redis<br>Docker · LangGraph · HPC</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="current-research" id="research">
+      <div class="section-shell">
+        <header class="index-section-head">
+          <h2>Current research</h2>
+          <p>My current research connects LiGaMD analysis, molecular-data validation, and careful model evaluation.</p>
+        </header>
+        <div class="research-context">
+          <article>
+            <h3>From simulation replicas to experimental pKoff</h3>
+            <p>At UNC’s Miao Lab, I work on the path from simulation replicas to system-level features and evaluation against experimental pKoff measurements.</p>
+            <a href="research/ligamd-pkoff.html">Read the HSP90 method note →</a>
+          </article>
+          <aside>
+            <h3>Comparing molecular datasets</h3>
+            <p>In Dynamics Atlas, I contribute to software that records when molecular datasets are compatible enough to support a proposed analysis.</p>
+            <a href="research/dynamics-atlas.html">Read the collaboration case study →</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="contribute section-shell" id="contribute">
+      <div class="direction">
+        <h2>I’m looking for teams building AI for Science and scientific software.</h2>
+        <p>I’m especially interested in backend AI work where evidence, failure states, and human review have to be visible in the product.</p>
+        <ul aria-label="Engineering focus">
+          <li>Typed interfaces · state · retries · permissions · human review</li>
+          <li>Tool boundaries · evidence checks · failure records · evaluation units</li>
+          <li>Molecular data · simulation features · grouped validation · claim scope</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="portfolio-demo" id="demo" aria-labelledby="demo-title">
+      <div class="section-shell">
+        <div class="portfolio-section-head">
+          <h2 id="demo-title">Interactive demos</h2>
+          <a class="portfolio-link" href="#walkthroughs">Project walkthroughs <span aria-hidden="true">↓</span></a>
+        </div>
         <figure class="hero-station" data-hero-station data-station-state="loading" data-inspection="closed" data-tour-state="loading" aria-labelledby="hero-station-title" aria-describedby="hero-station-copy">
           <div class="hero-station__frame">
             <header class="hero-station__masthead">
               <p><span>Featured interactive project</span><small>Dynamics Atlas · Agent workflow</small></p>
-              <h2 id="hero-station-title">See what an Agent can do—and where it has to stop.</h2>
+              <h2 id="hero-station-title">Run a molecular-data compatibility check.</h2>
               <div class="hero-station__load" aria-hidden="true"><i></i></div>
             </header>
 
             <div class="hero-station__viewport" data-station-viewport tabindex="0" role="region" aria-label="Interactive 3D Agent Harness. An automatic camera tour continuously loops through Contract, Agent, Tool, Gates, Receipt, Human, and Result. Drag or choose a module to inspect it; the tour then resumes. Press Escape or R to restore the assembled view.">
-              <img class="hero-station__fallback" data-station-fallback src="images/hero-3d-source/hero-agent-harness-master-v2.jpg" alt="Concept illustration of a scientific Agent Harness with an input dock, particle specimen, tools, six gates, split outputs, and an external human authority lever" width="1536" height="1024" decoding="async">
+              <img class="hero-station__fallback" data-station-fallback src="images/hero-3d-source/hero-agent-harness-master-v2.jpg" alt="Concept illustration of a scientific Agent Harness with an input dock, particle specimen, tools, six gates, split outputs, and an external human authority lever" width="1536" height="1024" loading="lazy" decoding="async">
               <canvas class="hero-station__canvas" data-station-canvas aria-hidden="true"></canvas>
               <span class="hero-station__reticle" aria-hidden="true"></span>
 
@@ -316,10 +429,10 @@
       </div>
     </section>
 
-    <section class="work" id="work">
+    <section class="work" id="walkthroughs" aria-labelledby="walkthroughs-title">
       <div class="section-shell work__intro">
         <header class="index-section-head">
-          <h2>Selected work.</h2>
+          <h2 id="walkthroughs-title">Project walkthroughs</h2>
           <p>Scroll through each project to see the input change, the automated step, the check that can stop it, and the result that gets recorded.</p>
         </header>
 
@@ -980,72 +1093,9 @@
 
     </section>
 
-    <section class="current-research" id="research">
-      <div class="section-shell">
-        <header class="index-section-head">
-          <h2>Where the science comes in.</h2>
-          <p>My current research connects LiGaMD analysis, molecular-data validation, and careful model evaluation.</p>
-        </header>
-        <div class="research-context">
-          <article>
-            <h3>One evaluated system, not thousands of apparent labels.</h3>
-            <p>At UNC’s Miao Lab, I work on the path from simulation replicas to system-level features and evaluation against experimental pKoff measurements.</p>
-            <a href="research/ligamd-pkoff.html">Read the HSP90 method note →</a>
-          </article>
-          <aside>
-            <h3>Compatibility before comparison.</h3>
-            <p>In Dynamics Atlas, I contribute to software that records when molecular datasets are compatible enough to support a proposed analysis.</p>
-            <a href="research/dynamics-atlas.html">Read the collaboration case study →</a>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="contribute section-shell" id="contribute">
-      <div class="direction">
-        <h2>I’m looking for teams building AI for Science and scientific software.</h2>
-        <p>I’m especially interested in backend AI work where evidence, failure states, and human review have to be visible in the product.</p>
-        <ul aria-label="Engineering focus">
-          <li>Typed interfaces · state · retries · permissions · human review</li>
-          <li>Tool boundaries · evidence checks · failure records · evaluation units</li>
-          <li>Molecular data · simulation features · grouped validation · claim scope</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="about section-shell" id="about">
-      <div class="profile-layout">
-        <div class="profile-copy">
-          <h2>I study Biology and Computer Science at UNC Chapel Hill.</h2>
-          <p>I like working where scientific questions meet software constraints: messy data, limited evidence, state that has to persist, and decisions that need a clear owner.</p>
-          <p>At UNC’s Miao Lab, I analyze LiGaMD trajectories and evaluate models against experimental pKoff measurements. I also contribute to Dynamics Atlas, a research collaboration examining whether different molecular datasets support the same analysis.</p>
-          <p class="profile-copy__ownership">I use AI-assisted coding during implementation. For the components described here as my work, I define the problem, choose the architecture, review failures, and interpret the recorded results. Lab and collaboration context is identified separately.</p>
-
-          <dl class="profile-list">
-            <div>
-              <dt>Education</dt>
-              <dd>UNC Chapel Hill<br>Biology + Computer Science<br>Expected May 2028</dd>
-            </div>
-            <div>
-              <dt>Current research</dt>
-              <dd>UNC Miao Lab<br>LiGaMD · experimental pKoff<br>Scientific workflow validation</dd>
-            </div>
-            <div>
-              <dt>Engineering focus</dt>
-              <dd>Backend AI applications<br>Failure handling<br>Evaluation design</dd>
-            </div>
-            <div>
-              <dt>Core toolkit</dt>
-              <dd>Python · SQL · FastAPI<br>Django · PostgreSQL · Redis<br>Docker · LangGraph · HPC</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
     <section class="contact" id="contact">
       <div class="section-shell contact__inner">
-        <h2>Have a scientific software or backend AI problem? I’d like to hear about it.</h2>
+        <h2>Get in touch</h2>
         <a class="contact__email" href="mailto:liualex@unc.edu">liualex@unc.edu ↗</a>
         <div class="contact__links">
           <a href="https://github.com/alex051107" target="_blank" rel="noopener noreferrer">GitHub ↗</a>

@@ -4057,13 +4057,6 @@ button:disabled {
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-@keyframes portrait-scan {
-  0% { opacity: 0; transform: scaleX(0); }
-  12% { opacity: 0.82; }
-  88% { opacity: 0.82; }
-  100% { opacity: 0; transform: scaleX(1); }
-}
-
 @keyframes project-scan {
   0% { opacity: 0; transform: scaleX(0); }
   14% { opacity: 0.72; }
@@ -4098,84 +4091,6 @@ button:disabled {
     transform: translate3d(0, 0, 0) scale(1);
     animation: none;
     will-change: auto;
-  }
-
-  html.motion-enabled .motion-opening.motion-target {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  html.motion-enabled .motion-opening .index-opening__identity,
-  html.motion-enabled .motion-opening h1 span,
-  html.motion-enabled .motion-opening .index-opening__copy {
-    opacity: 0;
-    transform: translate3d(0, 1rem, 0);
-    transition:
-      opacity 620ms var(--ease-out),
-      transform 620ms var(--ease-out);
-  }
-
-  html.motion-enabled .motion-opening h1 span {
-    clip-path: inset(0 0 100% 0);
-    transition:
-      opacity 680ms var(--ease-out),
-      transform 680ms var(--ease-out),
-      clip-path 680ms var(--ease-in-out);
-  }
-
-  html.motion-enabled .motion-opening h1 span:nth-child(2) {
-    transition-delay: 90ms;
-  }
-
-  html.motion-enabled .motion-opening .index-opening__copy {
-    transition-delay: 220ms;
-  }
-
-  html.motion-enabled .motion-opening .index-opening__portrait-frame {
-    clip-path: inset(0 0 100% 0);
-    transform: translate3d(1rem, 0, 0);
-    transition:
-      clip-path 760ms var(--ease-in-out) 120ms,
-      transform 760ms var(--ease-out) 120ms;
-  }
-
-  html.motion-enabled .motion-opening .index-opening__portrait img {
-    transform: translate3d(0, 1rem, 0) scale(1.045);
-    transition: transform 900ms var(--ease-out) 140ms;
-  }
-
-  html.motion-enabled .motion-opening .index-opening__portrait figcaption {
-    opacity: 0;
-    transform: translate3d(0, 0.5rem, 0);
-    transition:
-      opacity 480ms var(--ease-out) 420ms,
-      transform 480ms var(--ease-out) 420ms;
-  }
-
-  html.motion-enabled .motion-opening.is-revealed .index-opening__identity,
-  html.motion-enabled .motion-opening.is-revealed h1 span,
-  html.motion-enabled .motion-opening.is-revealed .index-opening__copy,
-  html.motion-enabled .motion-opening.is-revealed .index-opening__portrait figcaption {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-
-  html.motion-enabled .motion-opening.is-revealed h1 span,
-  html.motion-enabled .motion-opening.is-revealed .index-opening__portrait-frame {
-    clip-path: inset(0 0 0 0);
-  }
-
-  html.motion-enabled .motion-opening.is-revealed .index-opening__portrait-frame {
-    transform: translate3d(0, 0, 0);
-  }
-
-  html.motion-enabled .motion-opening.is-revealed .index-opening__portrait img {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  html.motion-enabled .motion-opening.is-revealed .index-opening__portrait-frame::after {
-    animation: portrait-scan 880ms var(--ease-in-out) 240ms both;
   }
 
   html.motion-enabled .motion-chapter::before {
@@ -10747,4 +10662,337 @@ h3,
   .project-film__toggle {
     transition: none;
   }
+}
+
+/* Editorial portfolio masthead and project index. */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/InstrumentSerif-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.portfolio-home,
+.case-page {
+  --editorial-serif: "Instrument Serif", Georgia, serif;
+  --editorial-accent: #803f32;
+}
+
+.portfolio-home {
+  --portfolio-width: min(74rem, calc(100% - 2 * var(--page-gutter)));
+}
+
+.portfolio-home .site-header { background: var(--color-paper); }
+
+.portfolio-home .site-header__inner,
+.portfolio-home .index-opening__grid,
+.portfolio-work,
+.portfolio-home .about,
+.portfolio-home .current-research > .section-shell,
+.portfolio-home .contribute,
+.portfolio-home .contact__inner,
+.portfolio-demo > .section-shell {
+  width: var(--portfolio-width);
+}
+
+.portfolio-home .index-opening {
+  padding-block: clamp(2.5rem, 5.2vw, 5rem) clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.portfolio-home .index-opening__grid {
+  grid-template: "copy portrait" / minmax(0, 1fr) minmax(13rem, 24%);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.25rem);
+  margin-top: 0;
+}
+
+.portfolio-home .index-opening__copy {
+  max-width: none;
+}
+
+.portfolio-home .index-opening__copy > .index-opening__identity {
+  margin: 0;
+  color: var(--editorial-accent);
+  font-family: var(--font-outlier);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.105em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.portfolio-home .index-opening h1,
+.portfolio-section-head h2,
+.portfolio-project h3,
+.portfolio-home .profile-copy h2,
+.portfolio-home .current-research h2,
+.portfolio-home .contact h2,
+.case-page .case-hero h1 {
+  font-family: var(--editorial-serif);
+  font-weight: 400;
+  line-height: 0.97;
+  letter-spacing: -0.027em;
+}
+
+.portfolio-home .index-opening h1 {
+  max-width: none;
+  margin: 0.16em 0 0.18em;
+  font-size: clamp(4rem, 9.5vw, 8.5rem);
+  text-wrap: initial;
+}
+
+.portfolio-home .index-opening__lede {
+  max-width: 35ch;
+  margin: 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  font-weight: 450;
+  line-height: 1.35;
+  letter-spacing: -0.014em;
+}
+
+.portfolio-home .index-opening__meta {
+  margin-top: 0.9rem;
+  font-size: 0.93rem;
+}
+
+.portfolio-home .index-opening__portrait {
+  align-self: center;
+  width: 100%;
+}
+
+.portfolio-home .index-opening__portrait-frame {
+  aspect-ratio: 5 / 6;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: radial-gradient(ellipse at 52% 38%, #ded0b7 0, #c8b49b 100%);
+  box-shadow: none;
+}
+
+.portfolio-home .index-opening__portrait img {
+  object-fit: cover;
+  object-position: center top;
+  transform: none;
+}
+
+.portfolio-home .index-opening__portrait figcaption {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  gap: 0.5rem;
+}
+
+.portfolio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.45rem;
+  margin-top: 1.7rem;
+}
+
+.portfolio-primary,
+.portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  min-height: var(--control-min);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.portfolio-primary {
+  gap: 0.8em;
+  padding: 0.65em 1.1em;
+  border: 1px solid var(--editorial-accent);
+  border-radius: 0.25rem;
+  background: var(--editorial-accent);
+  color: var(--color-off-white);
+  transition: background-color 160ms var(--motion-ease);
+}
+
+.portfolio-primary:hover,
+.portfolio-primary:active {
+  background: #603025;
+  color: var(--color-off-white);
+}
+
+.portfolio-link {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-color: var(--line-strong);
+}
+
+.portfolio-link:hover { color: var(--editorial-accent); }
+
+.portfolio-home #work,
+.portfolio-home #about,
+.portfolio-home #demo,
+.portfolio-home #walkthroughs { scroll-margin-top: 0.5rem; }
+
+.portfolio-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.25rem 1.5rem;
+  padding-top: clamp(1rem, 3vw, 2rem);
+  margin-bottom: clamp(1rem, 2.7vw, 2.25rem);
+  border-top: 1px solid var(--line-strong);
+}
+
+.portfolio-section-head h2,
+.portfolio-home .profile-copy h2,
+.portfolio-home .current-research h2,
+.portfolio-home .contact h2 {
+  margin: 0;
+  font-size: clamp(2.85rem, 6vw, 5.2rem);
+}
+
+.portfolio-projects {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4rem) clamp(1rem, 2.25vw, 2rem);
+}
+
+.portfolio-project { grid-column: span 5; }
+.portfolio-project:first-child,
+.portfolio-project:last-child { grid-column: span 7; }
+
+.portfolio-project__link {
+  display: block;
+}
+
+.portfolio-project img {
+  width: 100%;
+  height: clamp(12rem, 24vw, 21rem);
+  object-fit: cover;
+  border-radius: 0.375rem;
+  background: var(--color-paper-2);
+}
+
+.portfolio-project h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: clamp(2.2rem, 4.25vw, 3.75rem);
+}
+
+.portfolio-project h3 span {
+  color: var(--editorial-accent);
+  font: 500 1.15rem / 1 var(--font-body);
+  transition: transform 160ms var(--motion-ease);
+}
+
+.portfolio-project__link:hover h3,
+.portfolio-project__link:focus-visible h3 { color: var(--editorial-accent); }
+
+.portfolio-project__link:hover h3 span { transform: translate(3px, -3px); }
+
+.portfolio-project p {
+  max-width: 49ch;
+  margin: 0.5rem 0 0;
+  color: var(--color-ink-2);
+  line-height: 1.45;
+}
+
+.portfolio-project .portfolio-project__field {
+  margin: 0.9rem 0 0.42rem;
+  color: var(--editorial-accent);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.portfolio-work__demos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin-block: clamp(1.8rem, 4vw, 3.5rem) 0;
+  padding-block: 0.65rem;
+  border-block: 1px solid var(--line);
+  color: var(--color-ink-2);
+}
+
+.portfolio-work__demos p { margin: 0; }
+
+.portfolio-home .about {
+  padding-block: clamp(2.8rem, 6vw, 5.5rem);
+  border: 0;
+}
+
+.portfolio-home .profile-copy > p { margin-top: 1.15rem; }
+.portfolio-home .profile-copy .portfolio-link { margin-top: 0.6rem; }
+.portfolio-home .profile-list { margin-top: 0; }
+
+.portfolio-home .current-research {
+  padding-block: clamp(2.8rem, 6vw, 5.5rem);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.portfolio-home .current-research h2,
+.portfolio-home .current-research h3 { color: var(--color-ink); }
+
+.portfolio-home .current-research p { color: var(--color-ink-2); }
+.portfolio-home .current-research a { color: var(--editorial-accent); }
+
+.portfolio-home .research-context {
+  margin-top: clamp(1.3rem, 3vw, 2.5rem);
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+}
+
+.portfolio-home .contact__email { color: var(--editorial-accent); }
+
+.portfolio-demo { padding-block: 0 clamp(2.5rem, 5vw, 4rem); }
+.portfolio-demo .hero-station { margin-top: 0; }
+.case-page .case-hero h1 { font-size: clamp(3.3rem, 6.6vw, 6.25rem); }
+
+@media (min-width: 46.01rem) {
+  .portfolio-home .profile-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 7vw, 6rem);
+  }
+}
+
+@media (max-width: 46rem) {
+  .portfolio-home .index-opening__grid {
+    grid-template: "copy" "portrait" / minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .portfolio-home .index-opening h1 { font-size: clamp(3.6rem, 13.8vw, 6rem); }
+
+  .portfolio-home .index-opening__portrait {
+    width: min(100%, 28rem);
+    justify-self: start;
+  }
+
+  .portfolio-home .index-opening__portrait-frame { aspect-ratio: 16 / 10; }
+  .portfolio-home .index-opening__portrait img { object-fit: contain; }
+
+  .portfolio-section-head { column-gap: 0.55rem; }
+  .portfolio-section-head .portfolio-link { font-size: 0.78rem; }
+  .portfolio-home .profile-list { margin-top: 1.25rem; }
+
+  .portfolio-projects {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.2rem;
+  }
+
+  .portfolio-projects .portfolio-project { grid-column: auto; }
+
+  .portfolio-project img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-primary,
+  .portfolio-project h3 span { transition: none; }
 }
