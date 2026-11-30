@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zhenpeng Liu — Scientific Software &amp; AI for Science</title>
-  <meta name="description" content="Zhenpeng Liu is a UNC Chapel Hill student building scientific software for molecular data, evidence, and human-reviewed AI workflows.">
+  <title>Zhenpeng Liu — AI Evaluation &amp; Scientific Software</title>
+  <meta name="description" content="Zhenpeng Liu builds AI benchmarks, scoring tools, and scientific software at UNC Chapel Hill.">
   <meta name="theme-color" content="#f1ece0">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -12,16 +12,16 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zhenpeng Liu">
-  <meta property="og:title" content="Zhenpeng Liu — Scientific Software &amp; AI for Science">
-  <meta property="og:description" content="Scientific software for molecular data, evidence, and human-reviewed AI workflows.">
+  <meta property="og:title" content="Zhenpeng Liu — AI Evaluation &amp; Scientific Software">
+  <meta property="og:description" content="Zhenpeng Liu builds AI benchmarks, scoring tools, and scientific software at UNC Chapel Hill.">
   <meta property="og:url" content="https://alex051107.github.io/personal-website/">
   <meta property="og:image" content="https://alex051107.github.io/personal-website/images/og-card.jpg">
-  <meta property="og:image:alt" content="Zhenpeng Liu portfolio for AI for Science and evidence systems">
+  <meta property="og:image:alt" content="Zhenpeng Liu portfolio for AI evaluation and scientific software">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Zhenpeng Liu — Scientific Software &amp; AI for Science">
-  <meta name="twitter:description" content="Scientific software for molecular data, evidence, and human-reviewed AI workflows.">
+  <meta name="twitter:title" content="Zhenpeng Liu — AI Evaluation &amp; Scientific Software">
+  <meta name="twitter:description" content="Zhenpeng Liu builds AI benchmarks, scoring tools, and scientific software at UNC Chapel Hill.">
   <meta name="twitter:image" content="https://alex051107.github.io/personal-website/images/og-card.jpg">
-  <meta name="twitter:image:alt" content="Zhenpeng Liu portfolio for AI for Science and evidence systems">
+  <meta name="twitter:image:alt" content="Zhenpeng Liu portfolio for AI evaluation and scientific software">
 
   <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -32,7 +32,7 @@
     "name": "Zhenpeng Liu",
     "alternateName": "刘振鹏",
     "url": "https://alex051107.github.io/personal-website/",
-    "image": "https://alex051107.github.io/personal-website/images/portrait-edge-clean-v5.png",
+    "image": "https://alex051107.github.io/personal-website/images/portrait-editorial-v7.webp",
     "email": "mailto:liualex@unc.edu",
     "affiliation": {
       "@type": "CollegeOrUniversity",
@@ -44,6 +44,7 @@
     ],
     "knowsAbout": [
       "AI application engineering",
+      "AI benchmark design",
       "retrieval-augmented generation",
       "scientific machine learning",
       "molecular dynamics",
@@ -52,7 +53,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=80044ef">
+  <link rel="stylesheet" href="css/styles.css?v=007c41c">
   <script defer src="js/vendor/gsap.min.js?v=3c73d76"></script>
   <script defer src="js/vendor/anime.umd.min.js?v=6c1a3ca"></script>
   <script type="module" src="js/hero-station.js?v=d2ad4e7"></script>
@@ -80,9 +81,9 @@
     <section class="index-opening" id="top" aria-labelledby="intro-title">
       <div class="section-shell index-opening__grid">
         <div class="index-opening__copy">
-          <p class="index-opening__identity">Scientific software &amp; AI</p>
+          <p class="index-opening__identity">AI evaluation &amp; scientific software</p>
           <h1 id="intro-title">Zhenpeng Liu</h1>
-          <p class="index-opening__lede">I build software for finding scientific evidence and comparing molecular data.</p>
+          <p class="index-opening__lede">I build AI benchmarks and scientific software for working with evidence and molecular data.</p>
           <p class="index-opening__meta">Computer Science &amp; Biology · UNC Chapel Hill</p>
           <div class="portfolio-actions">
             <a class="portfolio-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
@@ -91,7 +92,7 @@
         </div>
         <figure class="index-opening__portrait">
           <div class="index-opening__portrait-frame">
-            <img src="images/portrait-edge-clean-v5.png" alt="Portrait of Zhenpeng Liu" width="768" height="1024" fetchpriority="high" decoding="async">
+            <img src="images/portrait-editorial-v7.webp" alt="Portrait of Zhenpeng Liu" width="960" height="1200" fetchpriority="high" decoding="async">
           </div>
           <figcaption><span>Zhenpeng Liu / 刘振鹏</span><span>Chapel Hill, NC</span></figcaption>
         </figure>
@@ -101,9 +102,25 @@
     <section class="portfolio-work section-shell" id="work" aria-labelledby="work-title">
       <div class="portfolio-section-head">
         <h2 id="work-title">Selected work</h2>
-        <a class="portfolio-link" href="https://github.com/alex051107/projects" target="_blank" rel="noopener noreferrer">Public project index <span aria-hidden="true">↗</span></a>
+        <a class="portfolio-link" href="projects/">All projects <span aria-hidden="true">↗</span></a>
       </div>
       <div class="portfolio-projects">
+        <article class="portfolio-project">
+          <a class="portfolio-project__link" href="projects/taskfactory.html" aria-labelledby="portfolio-taskfactory-title">
+            <img src="images/project-visuals/taskfactory-portfolio.webp" alt="Concept artwork of a task production line with a returning review rail" width="1200" height="800" loading="lazy" decoding="async">
+            <p class="portfolio-project__field">AI benchmark engineering</p>
+            <h3 id="portfolio-taskfactory-title">TaskFactory <span aria-hidden="true">↗</span></h3>
+            <p>Building benchmark tasks that can pass blind review, survive scorer checks, and be revised from model traces.</p>
+          </a>
+        </article>
+        <article class="portfolio-project">
+          <a class="portfolio-project__link" href="projects/excelbench.html" aria-labelledby="portfolio-excelbench-title">
+            <img src="images/project-visuals/excelbench-portfolio.webp" alt="Concept artwork of three source materials entering a workbook inspection station" width="1200" height="800" loading="lazy" decoding="async">
+            <p class="portfolio-project__field">Spreadsheet-agent evaluation</p>
+            <h3 id="portfolio-excelbench-title">ExcelBench A/B/C <span aria-hidden="true">↗</span></h3>
+            <p>Three tracks for calculation models, financial analysis, and document-to-workbook extraction.</p>
+          </a>
+        </article>
         <article class="portfolio-project">
           <a class="portfolio-project__link" href="research/dynamics-atlas.html" aria-labelledby="portfolio-dynamics-title">
             <img src="images/project-visuals/dynamics-atlas-index-v4.webp" alt="Concept illustration of two molecular data paths meeting at a series of gates" width="1200" height="800" loading="lazy" decoding="async">
@@ -138,7 +155,7 @@
         </article>
       </div>
       <div class="portfolio-work__demos">
-        <p>See how the systems behave when a check passes or stops the workflow.</p>
+        <a class="portfolio-link" href="projects/#benchmarks">Browse benchmark cases <span aria-hidden="true">↗</span></a>
         <a class="portfolio-link" href="#demo">Explore the interactive demos <span aria-hidden="true">↓</span></a>
       </div>
     </section>

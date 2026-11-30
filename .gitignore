@@ -22,3 +22,6 @@ output/
 
 # Local master-quality Hero GLBs (web derivatives live in models/hero-3d)
 images/hero-3d-source/3D models for Heroic Alpha Station./
+
+# Python bytecode
+__pycache__/

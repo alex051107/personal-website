@@ -1,6 +1,6 @@
 # Zhenpeng Liu — Personal Website
 
-A static, evidence-bounded portfolio for AI for Science, AI application engineering, and scientific computing. The home page connects scientific or domain objects to model operations, deterministic gates, and reviewable records; four deeper pages carry the engineering decisions, evaluation units, failure evidence, and scope that do not fit in a résumé.
+A static, evidence-bounded portfolio for AI benchmark engineering, application workflows, and scientific computing. The home page connects scientific or domain objects to model operations, deterministic gates, and reviewable records; four deeper pages carry the engineering decisions, evaluation units, failure evidence, and scope that do not fit in a résumé.
 
 Start with [`docs/REVIEW_GUIDE.md`](docs/REVIEW_GUIDE.md) for the shortest review
 path, asset inventory, validation commands, and publication boundaries.
@@ -11,9 +11,9 @@ The site intentionally uses semantic HTML, a portable `tokens.css`, one shared p
 
 The stylesheet and local application-script URLs carry fingerprints derived from their Git blob contents. This prevents a browser or CDN from combining a newly deployed HTML layout with older cached CSS or JavaScript. The validator fails when a required fingerprint is stale.
 
-The home page starts with a personal masthead and a visual index linking directly to four case studies. The profile and research context precede the interactive demos, where the 3D Agent Harness, comparison matrix, and four scroll stories show inputs, checks, stop paths, receipts, and review authority. The shared `AGENT / MODEL / TOOL / RULE / STATE / HUMAN` labels identify the roles in those walkthroughs. Dynamics Atlas uses an Agent sidecar, CarePlan is a controlled AI worker, and HSP90 is a scientific ML evaluation.
+The home page starts with a personal masthead and six visual highlights and a separate project catalog. The profile and research context precede the interactive demos, where the 3D Agent Harness, comparison matrix, and four scroll stories show inputs, checks, stop paths, receipts, and review authority. The shared `AGENT / MODEL / TOOL / RULE / STATE / HUMAN` labels identify the roles in those walkthroughs. Dynamics Atlas uses an Agent sidecar, CarePlan is a controlled AI worker, and HSP90 is a scientific ML evaluation.
 
-The visual direction is a warm scientific editorial dossier: paper, carbon ink, muted brass signals, square geometry, and named OKLCH tokens. It deliberately avoids blue-black, purple, neon gradients, robot or brain symbols, and generic AI-SaaS backgrounds. The home station is the one bounded particle and 3D exception: a generated protein-form mesh sits inside a tactile Agent Harness, while semantic HTML names Contract, Locator Agent, registered Tool, six Gates, DecisionTrace + RunReceipt, Human, and Result. The unchanged real portrait appears once at the right of the opening on wide screens and remains in its original color without grayscale, blend modes, face regeneration, or skin-tone filters. Every earlier project image remains in the repository.
+The visual direction is a warm scientific editorial dossier: paper, carbon ink, muted brass signals, square geometry, and named OKLCH tokens. It deliberately avoids blue-black, purple, neon gradients, robot or brain symbols, and generic AI-SaaS backgrounds. The home station is the one bounded particle and 3D exception: a generated protein-form mesh sits inside a tactile Agent Harness, while semantic HTML names Contract, Locator Agent, registered Tool, six Gates, DecisionTrace + RunReceipt, Human, and Result. The opening uses a portrait edited from the original likeness on a warm studio backdrop. Every earlier project image remains in the repository.
 
 Motion is semantic progressive enhancement for the Narrative Workflow and Long Document structures. The one signature interaction is the Exploded Scientific Agent Harness: `Inspect the harness` separates seven real modules, projects collision-managed leader labels from their Three.js world positions, and lets a visitor focus one module before restoring the complete instrument. PASS and BLOCK first reassemble the station, then run finite routes. PASS resolves all six gates and opens a real `release / revise / reject` decision; BLOCK stops at G3 `residue_map`, writes a receipt, and keeps release disabled. The active brass trace is written only after the relevant action. Each project uses native scroll to select one project-specific stage, draw its entering SVG edge, update a compact status readout, and rewrite an `event / owner / outcome` receipt. `prefers-reduced-motion` snaps to complete static states, and Save-Data uses the static Hero fallback. There is no scroll hijacking, free orbit, continuous loop, cursor replacement, typing effect, or background timer.
 
@@ -24,13 +24,13 @@ That boundary is deliberate:
 - A `mailto:` contact path avoids collecting visitor data or operating a form service.
 - The repository has no dependency-update or framework-migration burden.
 
-A backend should be added only when a real capability requires durable state, authentication, private content, or a submitted form. The current five-page public structure remains small enough to maintain directly. If project writing grows into a frequently updated archive, the next reasonable step is a static content system such as Astro with Markdown—not a database-backed application.
+The project catalog and its standard case pages are generated from `content/projects.json`. Edit that file and run `python3 scripts/build_project_catalog.py` to update the static pages and sitemap. The four original interactive case studies remain hand-authored.
 
 ## Information architecture
 
 The home page supports a quick 60–90 second orientation and a deeper two-to-three-minute project scan:
 
-1. personal masthead and a visual index of four case studies;
+1. personal masthead, six highlighted case studies, and the full catalog at `projects/`;
 2. profile, current research, and collaboration interests;
 3. the interactive PASS/BLOCK Agent Harness, four-project decision matrix, and project walkthroughs;
 4. contact. Interaction sources and licenses live in repository documentation rather than a public effect scorecard.
@@ -65,6 +65,7 @@ Then open `http://127.0.0.1:8765/`.
 Run the dependency-free site check and GLB payload check:
 
 ```bash
+python3 scripts/build_project_catalog.py --check
 python3 scripts/validate_site.py
 node scripts/validate_hero_models.mjs
 ```

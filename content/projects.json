@@ -1,0 +1,1070 @@
+[
+  {
+    "slug": "taskfactory",
+    "group": "benchmarks",
+    "title": "TaskFactory",
+    "status": "Public engine",
+    "summary": "A LangGraph pipeline for building benchmark tasks, checking that they are fair, and routing failures back to the stage that caused them.",
+    "steps": [
+      [
+        "Select the decision",
+        "Find a business rule that produces a plausible wrong answer if it is missed."
+      ],
+      [
+        "Design the scorer",
+        "Build a reference answer and wrong-path controls. Check that independently produced gold records agree."
+      ],
+      [
+        "Build and review",
+        "Assemble the package. Blind review sees the solver-facing materials and looks for ambiguity, missing evidence, or giveaway wording."
+      ],
+      [
+        "Freeze and probe",
+        "Bind the inputs, instructions, and scorer to a version. Use probe traces to decide whether to revise the rule, scorer, or package."
+      ]
+    ],
+    "evidence": "The public repository contains the typed graph, scripted model adapters, and synthetic fixtures. It documents checkpoints, repair limits, and provider-call receipts.",
+    "scope": "The public engine demonstrates orchestration on synthetic tasks. The research deployment is described separately in the repository.",
+    "links": [
+      [
+        "Engine and tests",
+        "https://github.com/alex051107/agent-taskfactory-public"
+      ],
+      [
+        "Architecture",
+        "https://github.com/alex051107/agent-taskfactory-public/blob/main/docs/ARCHITECTURE.md"
+      ]
+    ],
+    "image": [
+      "taskfactory-portfolio.webp",
+      "Concept artwork of a task production line with a blind-review station and a returning rail",
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "excelbench",
+    "group": "benchmarks",
+    "title": "ExcelBench A/B/C",
+    "status": "Public sample release",
+    "summary": "A spreadsheet-agent benchmark with separate tracks for formula modeling, data analysis, and document-to-workbook extraction.",
+    "steps": [
+      [
+        "Choose the task family",
+        "Start with the source material and identify the business decision the workbook must support."
+      ],
+      [
+        "Specify the artifact",
+        "Define expected formulas, tables, provenance, units, and output format for the selected track."
+      ],
+      [
+        "Score the workbook",
+        "Run deterministic checks on the answer and review criteria that require semantic judgment."
+      ],
+      [
+        "Inspect the run",
+        "Read the scores together with the scorer version, reference answers, and traces for that task."
+      ]
+    ],
+    "evidence": "The public Office demo includes three task packages, one per track, and a recorded pass@1 for each of three systems. The three reference workbooks are linked through the release.",
+    "scope": "This sample documents three tasks under a particular scorer. It does not estimate repeated-trial reliability for the larger benchmark.",
+    "links": [
+      [
+        "Public task packages and recorded scores",
+        "https://github.com/alex051107/office-demo-20261023"
+      ],
+      [
+        "Track A · Modeling",
+        "excelbench-modeling.html"
+      ],
+      [
+        "Track B · Analysis",
+        "excelbench-analysis.html"
+      ],
+      [
+        "Track C · Documents",
+        "excelbench-documents.html"
+      ]
+    ],
+    "image": [
+      "excelbench-portfolio.webp",
+      "Concept artwork of three types of spreadsheet source material entering a workbook inspection station",
+      1200,
+      800
+    ]
+  },
+  {
+    "slug": "spreadsheet-task-production",
+    "group": "benchmarks",
+    "title": "Source-led Spreadsheet Task Production",
+    "status": "Methods case study",
+    "summary": "A task-production workflow that starts with a real spreadsheet decision and checks whether a benchmark can distinguish the intended rule from plausible alternatives.",
+    "steps": [
+      [
+        "Admit the source material",
+        "Check that the underlying materials support the requested calculation, analysis, or extraction before drafting the prompt."
+      ],
+      [
+        "Identify the decision",
+        "Write down the rule that changes the answer and a plausible wrong approach that a solver might take."
+      ],
+      [
+        "Build and verify",
+        "Create the task packet and reference output, then score correct and intentionally wrong variants before a blind read."
+      ],
+      [
+        "Decide whether to freeze",
+        "Freeze a coherent packet for trial or return it to the step where an evidence, scoring, or packaging defect appeared."
+      ]
+    ],
+    "evidence": "The Office demo provides produced examples across three task families. The public TaskFactory engine provides a separate example of explicit blind review, a freeze, and repair routing.",
+    "scope": "The case describes task-production methods. It does not report unreleased trial outcomes or current research delivery counts.",
+    "links": [
+      [
+        "Public sample packets",
+        "https://github.com/alex051107/office-demo-20261023"
+      ],
+      [
+        "Public task-production engine",
+        "https://github.com/alex051107/agent-taskfactory-public"
+      ],
+      [
+        "Browse the three published tracks",
+        "excelbench.html"
+      ]
+    ]
+  },
+  {
+    "slug": "excelbench-modeling",
+    "group": "benchmarks",
+    "title": "ExcelBench A · Modeling",
+    "status": "Public task example",
+    "summary": "A workbook case built around a professional calculation rule, with expected values, units, and layout checked separately.",
+    "steps": [
+      [
+        "Read the source rule",
+        "Extract the regulatory calculation and identify its input data and units."
+      ],
+      [
+        "Build the calculation",
+        "Translate the rule into auditable workbook calculations and produce the requested result table."
+      ],
+      [
+        "Check values and structure",
+        "The public scorer checks numeric output, unit, ordering, and required source fields."
+      ],
+      [
+        "Compare with the reference",
+        "Use the released reference workbook and score version when inspecting an output."
+      ]
+    ],
+    "evidence": "The public release includes an electricity-regulation modeling packet, its reference answer, and recorded trial reports.",
+    "scope": "This case covers the published A-track example. Research tasks may use different business rules or scoring requirements.",
+    "links": [
+      [
+        "Task package and reference workbook",
+        "https://github.com/alex051107/office-demo-20261023/tree/main/ZCloud-%E7%94%B5%E5%8A%9B%E7%9B%91%E7%AE%A1-001-20261020"
+      ],
+      [
+        "Recorded model reports",
+        "https://github.com/alex051107/office-demo-20261023/tree/main/ZCloud-%E7%94%B5%E5%8A%9B%E7%9B%91%E7%AE%A1-001-20261020-%E8%BD%A8%E8%BF%B9%E6%8A%A5%E5%91%8A"
+      ],
+      [
+        "ExcelBench overview",
+        "excelbench.html"
+      ]
+    ]
+  },
+  {
+    "slug": "excelbench-analysis",
+    "group": "benchmarks",
+    "title": "ExcelBench B · Analysis",
+    "status": "Public task example",
+    "summary": "A financial-statement case that asks an agent to turn source records into a structured, checkable workbook.",
+    "steps": [
+      [
+        "Read the financial inputs",
+        "Identify required records, reporting periods, units, and requested workbook fields."
+      ],
+      [
+        "Align and calculate",
+        "Bring the relevant records together and compute the requested analysis with consistent units."
+      ],
+      [
+        "Check the deliverable",
+        "Verify the numeric values and table structure and inspect whether claimed support exists in the inputs."
+      ],
+      [
+        "Read the trace with the score",
+        "Use the versioned trial report to see which requirements the submitted workbook met."
+      ]
+    ],
+    "evidence": "The public B-track package is a financial analysis task with a released reference workbook and three recorded trial reports.",
+    "scope": "The published score describes that workbook under the recorded evaluator version and attempt count.",
+    "links": [
+      [
+        "Task package and reference workbook",
+        "https://github.com/alex051107/office-demo-20261023/tree/main/ZCloud-%E8%B4%A2%E5%8A%A1%E5%88%86%E6%9E%90-002-20261020"
+      ],
+      [
+        "Recorded model reports",
+        "https://github.com/alex051107/office-demo-20261023/tree/main/ZCloud-%E8%B4%A2%E5%8A%A1%E5%88%86%E6%9E%90-002-20261020-%E8%BD%A8%E8%BF%B9%E6%8A%A5%E5%91%8A"
+      ],
+      [
+        "ExcelBench overview",
+        "excelbench.html"
+      ]
+    ]
+  },
+  {
+    "slug": "excelbench-documents",
+    "group": "benchmarks",
+    "title": "ExcelBench C · Documents",
+    "status": "Public task example",
+    "summary": "A document-to-workbook case that turns municipal finance materials into a structured register with source references.",
+    "steps": [
+      [
+        "Review the document packet",
+        "Identify relevant source documents and the fields the register needs."
+      ],
+      [
+        "Extract into a workbook",
+        "Place facts into consistent fields and retain where each source-backed value came from."
+      ],
+      [
+        "Check the register",
+        "Validate values, headers, order, units, and source fields in the submitted workbook."
+      ],
+      [
+        "Inspect the result",
+        "Compare disagreements with the published reference and the recorded scorer criteria."
+      ]
+    ],
+    "evidence": "The public C-track package includes the task material, a reference workbook, and a trial report bundle.",
+    "scope": "This is a specific document extraction task. It provides evidence for its published schema and source packet.",
+    "links": [
+      [
+        "Task package and reference workbook",
+        "https://github.com/alex051107/office-demo-20261023/tree/main/ZCloud-%E5%B8%82%E6%94%BF%E8%B4%A2%E5%8A%A1-002-20261022"
+      ],
+      [
+        "Recorded model reports",
+        "https://github.com/alex051107/office-demo-20261023/tree/main/ZCloud-%E5%B8%82%E6%94%BF%E8%B4%A2%E5%8A%A1-002-20261022-%E8%BD%A8%E8%BF%B9%E6%8A%A5%E5%91%8A"
+      ],
+      [
+        "ExcelBench overview",
+        "excelbench.html"
+      ]
+    ]
+  },
+  {
+    "slug": "workbook-scorer-audit",
+    "group": "benchmarks",
+    "title": "Workbook Scorer Audit",
+    "status": "Methods case study",
+    "summary": "A scoring audit that distinguishes a genuinely incorrect workbook from a correct result the evaluator failed to locate.",
+    "steps": [
+      [
+        "Pin the evidence",
+        "Record the exact answer artifact, package version, and scorer version before comparing scores."
+      ],
+      [
+        "Trace missed credit",
+        "Follow the failing criterion to the expected sheet, cell, or evidence location. Check whether an equivalent result is present."
+      ],
+      [
+        "Replay one answer",
+        "Score the same artifact with both evaluator versions to isolate the effect of the scorer revision."
+      ],
+      [
+        "Turn the finding into a regression",
+        "Keep the revised reader paired with a fixture that still rejects substantively wrong workbooks."
+      ]
+    ],
+    "evidence": "TaskFactory’s public README describes a retained-deliverable audit where some scores changed after workbook-layout and evidence-location read errors were fixed. The Office sample separately documents a versioned evaluator.",
+    "scope": "The public case describes audit mechanics. The underlying research workbooks and their case-level findings stay private.",
+    "links": [
+      [
+        "Public audit summary",
+        "https://github.com/alex051107/agent-taskfactory-public#results-from-the-research-deployment"
+      ],
+      [
+        "Public scorer example",
+        "https://github.com/alex051107/office-demo-20261023"
+      ]
+    ]
+  },
+  {
+    "slug": "workbook-evaluation-review",
+    "group": "benchmarks",
+    "title": "Workbook Evaluation Review",
+    "status": "Methods case study",
+    "summary": "A review workflow that keeps workbook requirements, available reference files, scored records, and original answer artifacts aligned.",
+    "steps": [
+      [
+        "Inventory the inputs",
+        "Record the task instructions, reference workbook, and scorer for each version under review."
+      ],
+      [
+        "Reconcile the evidence",
+        "Match a score to the original answer and version. Mark any score whose answer artifact cannot be retrieved."
+      ],
+      [
+        "Replay a fixed answer",
+        "Re-score an existing workbook in the pinned evaluation environment with no new model generation."
+      ],
+      [
+        "Review comparability",
+        "Keep task revisions, different sample counts, and absent records visible in the comparison."
+      ]
+    ],
+    "evidence": "The published Office demo illustrates the reviewable package structure and separates release details, reference answers, and model results. A small portfolio example can be inspected independently of the larger review set.",
+    "scope": "This entry covers review and replay mechanics. It does not publish confidential review sets, task-level findings, or acceptance status.",
+    "links": [
+      [
+        "Public package structure",
+        "https://github.com/alex051107/office-demo-20261023"
+      ],
+      [
+        "Related workbook scoring audit",
+        "workbook-scorer-audit.html"
+      ]
+    ]
+  },
+  {
+    "slug": "benchmark-runner-replay",
+    "group": "benchmarks",
+    "title": "Benchmark Runner & Replay",
+    "status": "Methods case study",
+    "summary": "A run-control workflow that keeps task construction, offline replay, paid execution, and scoring distinguishable.",
+    "steps": [
+      [
+        "Bind an execution",
+        "Record the input bundle, scorer, runtime, and run identity so later work uses the same contract."
+      ],
+      [
+        "Checkpoint the build",
+        "Store execution state at stage boundaries. Resume from the checkpoint after interruptions."
+      ],
+      [
+        "Validate before launching",
+        "Use replay and no-op checks to inspect routing and package readiness. Require a separate decision for a live trial."
+      ],
+      [
+        "Reconcile receipts",
+        "Keep recorded artifacts, scoring receipts, and run failures distinguishable when aggregating results."
+      ]
+    ],
+    "evidence": "The public TaskFactory engine demonstrates checkpointed orchestration and bounded call receipts. The Office demo provides examples of published task and trace artifacts.",
+    "scope": "This methods case summarizes the design. Private runtime topology, configuration, paid-run data, and unreleased packages stay private.",
+    "links": [
+      [
+        "Public reference engine",
+        "https://github.com/alex051107/agent-taskfactory-public"
+      ],
+      [
+        "Example public trace packages",
+        "https://github.com/alex051107/office-demo-20261023"
+      ]
+    ]
+  },
+  {
+    "slug": "portable-benchmark-harness",
+    "group": "benchmarks",
+    "title": "Portable Benchmark Build Harness",
+    "status": "Methods case study",
+    "summary": "A portable build-and-review harness for moving a benchmark task from local construction to an independently checkable package.",
+    "steps": [
+      [
+        "Preflight the host",
+        "Check that the expected runtime and evaluation dependencies are present before doing any work."
+      ],
+      [
+        "Separate build from review",
+        "Hand a solver-facing packet to a separate review stage. Keep the reference materials out of the blind-review packet."
+      ],
+      [
+        "Handle a paused stage",
+        "Preserve the current package version and distinguish a runtime interruption from a task or review failure."
+      ],
+      [
+        "Verify a portable output",
+        "Check the archive layout, expected artifacts, and evaluation entry point before handoff."
+      ]
+    ],
+    "evidence": "This entry describes the harness design and uses the released Office demo as an example of what a versioned output package looks like.",
+    "scope": "Public methods summary. Runtime credentials, internal package instructions, and unreleased logs stay private.",
+    "links": [
+      [
+        "Example of a released task bundle",
+        "https://github.com/alex051107/office-demo-20261023"
+      ],
+      [
+        "Related run-control case",
+        "benchmark-runner-replay.html"
+      ]
+    ]
+  },
+  {
+    "slug": "legal-benchmark-qa",
+    "group": "benchmarks",
+    "title": "Legal Benchmark QA",
+    "status": "Fictional walkthrough",
+    "summary": "A fictional contract comparison that distinguishes a wrong answer from a task that was impossible to answer as written.",
+    "steps": [
+      [
+        "Write a verifiable prompt",
+        "Supply both clause versions and ask for the direction of the change, the unchanged cadence, and citations."
+      ],
+      [
+        "Review blind",
+        "Answer using the supplied excerpts, then check whether each scoring criterion is supported."
+      ],
+      [
+        "Diagnose the failure",
+        "With both excerpts available, reversing the direction loses credit. With one excerpt missing, hold scoring."
+      ],
+      [
+        "Repair and recheck",
+        "Version the corrected packet and repeat blind review to establish that it is answerable."
+      ]
+    ],
+    "evidence": "The published example uses a reporting-day change from Monday to Wednesday and shows how omitting one clause changes the evaluation decision.",
+    "scope": "Fictional materials illustrate task quality control. They contain no client documents or legal advice.",
+    "links": [
+      [
+        "Public case and workflow diagram",
+        "https://github.com/alex051107/projects/tree/main/portfolio/legal-benchmark-qa"
+      ]
+    ],
+    "image": [
+      "legal-benchmark-qa.webp",
+      "Diagram of a fictional contract comparison and the response-error and task-defect branches",
+      1600,
+      759
+    ]
+  },
+  {
+    "slug": "multi-turn-legal-evaluation",
+    "group": "benchmarks",
+    "title": "Multi-turn Legal Evaluation",
+    "status": "Synthetic example",
+    "summary": "A versioned evaluation for staged document review, where each answer is judged using the evidence available in its own round.",
+    "steps": [
+      [
+        "Turn 1 · Read the excerpt",
+        "In a fictional vendor-policy exercise, summarize what the supplied reporting clause establishes and identify a missing detail."
+      ],
+      [
+        "Turn 2 · Request clarification",
+        "Use the follow-up to resolve which reporting period a referenced schedule governs."
+      ],
+      [
+        "Turn 3 · Revise the record",
+        "Incorporate the clarifying schedule and point each revised statement to the passage that changed it."
+      ],
+      [
+        "Turn 4 · Consolidate",
+        "Record the settled conclusion, cite the supporting passages, and carry any unresolved question forward."
+      ]
+    ],
+    "evidence": "This portfolio-only example shows why a criterion that relies on a later schedule belongs with the later answer. Keep the round, materials, and rubric version attached to its score.",
+    "scope": "The example is fictional. It illustrates an evaluation pattern and makes no claim about task deliveries, model performance, or legal outcomes.",
+    "links": [
+      [
+        "Related public legal QA example",
+        "legal-benchmark-qa.html"
+      ]
+    ]
+  },
+  {
+    "slug": "benchmark-qa-demo",
+    "group": "benchmarks",
+    "title": "Benchmark QA Demo",
+    "status": "Runnable offline demo",
+    "summary": "An offline checker that distinguishes a catalog record with zero available copies from a title that has no record.",
+    "steps": [
+      [
+        "Validate fixtures",
+        "Reject malformed cases, repeated IDs, inconsistent answer keys, and normalized title overlap between splits."
+      ],
+      [
+        "Read predictions",
+        "Check prediction IDs against the selected split. Keep missing and malformed predictions separate."
+      ],
+      [
+        "Score the selected cases",
+        "Count every expected case in the denominator, including missing answers."
+      ],
+      [
+        "Write a diagnostic",
+        "Emit a structured report or a nonzero input-error exit when the run cannot be scored."
+      ]
+    ],
+    "evidence": "The hand-written example gets two of three cases correct. It intentionally reports zero copies for a title absent from the catalog.",
+    "scope": "One deterministic template measures exact structured answers. The example requires no model or API calls.",
+    "links": [
+      [
+        "Checker, fixtures, and tests",
+        "https://github.com/alex051107/projects/tree/main/portfolio/benchmark-qa-demo"
+      ]
+    ]
+  },
+  {
+    "slug": "spreadsheet-workflow-diagnostics",
+    "group": "benchmarks",
+    "title": "Spreadsheet Workflow Diagnostics",
+    "status": "Research design",
+    "summary": "A synthetic workflow shows how to locate where a spreadsheet first departed from a revised user requirement.",
+    "steps": [
+      [
+        "Record the requirement",
+        "A fictional user replaces a gross-sales threshold with a net-sales threshold before processing starts."
+      ],
+      [
+        "Save intermediate outputs",
+        "Retain the table after each operation so a reviewer can inspect the rows and fields used."
+      ],
+      [
+        "Find the first divergence",
+        "If the first filter uses the old gross-sales field, mark that operation as the earliest supported error."
+      ],
+      [
+        "Check for recovery",
+        "If a later operation rebuilds the input and applies the correct filter, record the recovery separately."
+      ]
+    ],
+    "evidence": "The example shows how a wrong first operation can be visible even when a later step repairs the output. The example is synthetic and illustrates the proposed diagnosis.",
+    "scope": "Research design. It does not establish evaluator accuracy or cover requirement changes during spreadsheet execution.",
+    "links": [
+      [
+        "Related benchmark checker",
+        "benchmark-qa-demo.html"
+      ]
+    ]
+  },
+  {
+    "slug": "profilitable-review",
+    "group": "benchmarks",
+    "title": "ProfiliTable Workflow Review",
+    "status": "Upstream research review",
+    "summary": "A review of an existing tabular-agent benchmark, from operation selection to the resulting table and its comparison with a task-specific reference.",
+    "steps": [
+      [
+        "Read the task contract",
+        "Separate single-operation tasks from tasks represented as a multi-step data workflow."
+      ],
+      [
+        "Follow the operation route",
+        "Trace how the upstream runtime selects operators and passes intermediate tables between them."
+      ],
+      [
+        "Inspect the evaluator",
+        "Check which form of output the evaluator compares and which semantic mistakes can survive successful execution."
+      ],
+      [
+        "Set a review boundary",
+        "Treat semantic consistency and material rights as separate prerequisites for a pilot."
+      ]
+    ],
+    "evidence": "The upstream repository documents its task modes and operator retrieval. This case concerns the review and interpretation of the evaluation workflow.",
+    "scope": "ProfiliTable is an upstream project. The portfolio entry describes a review of it and does not claim authorship of the upstream system.",
+    "links": [
+      [
+        "Upstream implementation",
+        "https://github.com/alex051107/ProfiliTable"
+      ]
+    ]
+  },
+  {
+    "slug": "evidenceops",
+    "group": "ai-tools",
+    "title": "EvidenceOps",
+    "status": "Public MVP",
+    "summary": "Scientific evidence retrieval with source identity, citation checks, structured extraction, and review.",
+    "steps": [],
+    "evidence": null,
+    "scope": null,
+    "links": [],
+    "existing": "evidenceops.html"
+  },
+  {
+    "slug": "careplan",
+    "group": "ai-tools",
+    "title": "CarePlan",
+    "status": "Public synthetic harness",
+    "summary": "A controlled drafting workflow that applies eligibility rules and routes synthetic cases to human review.",
+    "steps": [],
+    "evidence": null,
+    "scope": null,
+    "links": [],
+    "existing": "careplan.html"
+  },
+  {
+    "slug": "alta-lex-workflow",
+    "group": "ai-tools",
+    "title": "Alta Lex Workflow Prototype",
+    "status": "Public take-home prototype",
+    "summary": "An editor for defining compliance skills and linking them into a versioned review workflow with source citations.",
+    "steps": [
+      [
+        "Define a review skill",
+        "Specify the input, review rules, expected output, and a sample for checking the behavior."
+      ],
+      [
+        "Compose a workflow",
+        "Arrange skills so structured outputs can be passed into the next stage with the relevant context."
+      ],
+      [
+        "Review a finding",
+        "Connect each issue to the original passage and identify who owns the final decision."
+      ],
+      [
+        "Read the run record",
+        "Use the documented prototype validation and saved examples to inspect how the configured workflow ran."
+      ]
+    ],
+    "evidence": "The public repository includes a demo video, requirements crosswalk, and validation notes for a take-home prototype.",
+    "scope": "The online demo can replay stored examples or show stage-to-stage data flow. It does not represent an operational compliance system.",
+    "links": [
+      [
+        "Source and validation",
+        "https://github.com/alex051107/altalex-skill-workflow-prototype"
+      ],
+      [
+        "Prototype walkthrough video",
+        "https://alex051107.github.io/altalex-skill-workflow-prototype/media/Zhenpeng_Liu_prototype.mp4"
+      ]
+    ]
+  },
+  {
+    "slug": "career-agent-harness",
+    "group": "ai-tools",
+    "title": "Career Agent Harness",
+    "status": "Public synthetic harness",
+    "summary": "A local control plane that turns structured job-search state into a reviewed daily queue.",
+    "steps": [
+      [
+        "Read local records",
+        "Validate jobs, contacts, deadlines, activity, and evidence against explicit schemas."
+      ],
+      [
+        "Check freshness",
+        "Hold stale records and expired deadlines until their primary sources are verified."
+      ],
+      [
+        "Schedule eligible work",
+        "Prioritize time-sensitive assessments and interviews within a fixed daily capacity."
+      ],
+      [
+        "Review and export",
+        "Keep external actions user-confirmed and emit only allowed aggregate fields in a public snapshot."
+      ]
+    ],
+    "evidence": "The public harness includes synthetic state and regression checks for readiness gaps, priorities, privacy, and state preservation.",
+    "scope": "The harness proposes work. External actions require human confirmation in the documented public implementation.",
+    "links": [
+      [
+        "Harness and regression tests",
+        "https://github.com/alex051107/projects/tree/main/career_agent_harness"
+      ]
+    ]
+  },
+  {
+    "slug": "tool-call-repair-lab",
+    "group": "ai-tools",
+    "title": "MCP / ReAct Repair Lab",
+    "status": "Design proposal",
+    "summary": "A proposed test bed for checking how a tool-using agent repairs invalid calls and handles missing evidence.",
+    "steps": [
+      [
+        "Define a tool contract",
+        "Specify the required arguments, known fixture inputs, and expected outputs for a bounded tool."
+      ],
+      [
+        "Create controlled failures",
+        "Use harmless synthetic examples such as a missing field or an empty tool response."
+      ],
+      [
+        "Observe the repair",
+        "Record the failed call, the revised arguments, and whether the agent stopped or retried."
+      ],
+      [
+        "Check the final answer",
+        "Look for source support in the returned tool evidence and keep missing evidence explicit."
+      ]
+    ],
+    "evidence": "The project is recorded as a design direction in the project portfolio notes. The linked case below is an independently runnable example of evidence-oriented checking.",
+    "scope": "Design proposal. The case does not claim a shipped runtime, scored agent evaluation, or production deployment.",
+    "links": [
+      [
+        "Related offline checker",
+        "benchmark-qa-demo.html"
+      ]
+    ]
+  },
+  {
+    "slug": "dynamics-atlas",
+    "group": "research",
+    "title": "Dynamics Atlas Runtime",
+    "status": "Public scientific harness",
+    "summary": "An agent runtime and compatibility checks for deciding whether two molecular datasets can support the same analysis.",
+    "steps": [],
+    "evidence": null,
+    "scope": null,
+    "links": [],
+    "existing": "../research/dynamics-atlas.html"
+  },
+  {
+    "slug": "dynamics-atlas-relaxdb",
+    "group": "research",
+    "title": "Dynamics Atlas · RelaxDB",
+    "status": "Public data release",
+    "summary": "A literature atlas that links proposed alternate states in unbound proteins to published experimental evidence.",
+    "steps": [
+      [
+        "Collect the source evidence",
+        "Read experimental reports and capture the passages and measurements that bear on each proposed state."
+      ],
+      [
+        "Apply the evidence criteria",
+        "Record whether an alternate state is observed, possible, or unsupported by the available measurements."
+      ],
+      [
+        "Build a protein record",
+        "Keep the source, state attributes, decision, and uncertainty together so they can be inspected."
+      ],
+      [
+        "Release the slice",
+        "Publish the records with provenance and describe the subset and limits of coverage."
+      ]
+    ],
+    "evidence": "The public v0.1 release documents 42 RelaxDB proteins and separates yes, possible, and unknown calls.",
+    "scope": "The release describes the selected slice and a working definition of alternate apo states. It does not generalize to all proteins.",
+    "links": [
+      [
+        "Public dataset and records",
+        "https://github.com/alex051107/dynamics-atlas-relaxdb"
+      ],
+      [
+        "Evidence-flow case study",
+        "https://github.com/alex051107/dynamics-atlas-relaxdb/blob/main/PORTFOLIO.md"
+      ]
+    ],
+    "image": [
+      "dynamics-atlas-relaxdb.webp",
+      "Published graphical abstract tracing experimental reports to records of alternate protein states",
+      1600,
+      900
+    ]
+  },
+  {
+    "slug": "ligamd-pkoff",
+    "group": "research",
+    "title": "HSP90 / LiGaMD",
+    "status": "Public method and toolkit",
+    "summary": "A replica-aware route from molecular simulations to features compared with experimental pKoff labels.",
+    "steps": [],
+    "evidence": null,
+    "scope": null,
+    "links": [],
+    "existing": "../research/ligamd-pkoff.html"
+  },
+  {
+    "slug": "hsp90-system-preparation",
+    "group": "research",
+    "title": "HSP90 System Preparation",
+    "status": "Public lab tooling",
+    "summary": "A preparation pipeline for building consistent HSP90–ligand structures for molecular dynamics.",
+    "steps": [
+      [
+        "Start from a structural record",
+        "Keep the source structure and the identity of the associated ligand."
+      ],
+      [
+        "Prepare matching structures",
+        "Resolve identifier and formatting differences so the protein and ligand remain aligned across outputs."
+      ],
+      [
+        "Check handoff files",
+        "Inspect formatting, topology, and structure consistency before passing a system to later simulation stages."
+      ],
+      [
+        "Document the prepared system",
+        "Keep the input, derived structure, and preparation status together for review."
+      ]
+    ],
+    "evidence": "The public repository includes prepared HSP90 systems, processing utilities, and workflow documentation.",
+    "scope": "The case describes preparation. Simulation readiness and kinetic conclusions require separate evidence.",
+    "links": [
+      [
+        "HSP90 preparation repository",
+        "https://github.com/alex051107/Miao_Lab_LigaMD3"
+      ]
+    ]
+  },
+  {
+    "slug": "gamd-hpc-tooling",
+    "group": "research",
+    "title": "GaMD HPC Tooling",
+    "status": "Public lab tooling",
+    "summary": "Scripts for organizing molecular-dynamics parameter sweeps and comparing boost-energy summaries across replicas.",
+    "steps": [
+      [
+        "Set up the sweep",
+        "Create a reproducible directory and input layout for a range of model parameters."
+      ],
+      [
+        "Read run logs",
+        "Extract boost-energy summaries and retain the parameter and replica labels."
+      ],
+      [
+        "Compare the replicas",
+        "Write comparable tables so unusual boost behavior can be inspected alongside run settings."
+      ],
+      [
+        "Review before continuing",
+        "Use the summaries as inputs to subsequent convergence and sampling decisions."
+      ]
+    ],
+    "evidence": "The public repository contains Bash scripts for sweep preparation, boost-energy summaries, and replica parameter extraction.",
+    "scope": "These tools support run diagnostics. A sensible log summary does not establish scientific convergence.",
+    "links": [
+      [
+        "HPC utilities",
+        "https://github.com/alex051107/gamd-hpc-tools"
+      ]
+    ]
+  },
+  {
+    "slug": "trpb-replication",
+    "group": "research",
+    "title": "TrpB MetaDynamics Replication",
+    "status": "Public reproduction artifacts",
+    "summary": "A staged reproduction of a published enhanced-sampling study of TrpB conformational dynamics.",
+    "steps": [
+      [
+        "Prepare the system",
+        "Keep the structural setup and software provenance tied to the corresponding published method."
+      ],
+      [
+        "Define the path variables",
+        "Represent progress along a reference conformational path together with distance from it."
+      ],
+      [
+        "Run the reproduction",
+        "Keep single-walker outputs distinct from any scripts or plans for additional walkers."
+      ],
+      [
+        "Inspect the free-energy surface",
+        "Review the reconstructed surface and convergence diagnostics before interpreting the result."
+      ]
+    ],
+    "evidence": "The public repository includes staged scripts and a recorded single-walker output identified in its README.",
+    "scope": "The included single-walker result has its own time and setup limits. Multi-walker scripts are a separate artifact.",
+    "links": [
+      [
+        "Replication scripts and public outputs",
+        "https://github.com/alex051107/trpb-metadynamics-replication"
+      ]
+    ]
+  },
+  {
+    "slug": "trpb-path-planning",
+    "group": "research",
+    "title": "TrpB Path Planning",
+    "status": "Research proposal",
+    "summary": "A proposed comparison of direct and waypoint-based conformational paths for the TrpB communication domain.",
+    "steps": [
+      [
+        "Match the reference states",
+        "Align structural references and check that they support a direct comparison."
+      ],
+      [
+        "Define two path candidates",
+        "Construct the direct reference and a candidate that includes a partially closed waypoint."
+      ],
+      [
+        "Compare independent checks",
+        "Use domain orientation and contact patterns to identify where the paths differ."
+      ],
+      [
+        "Record a decision or hold",
+        "Keep ambiguous evidence as a hold and document the conditions required to revisit the choice."
+      ]
+    ],
+    "evidence": "The published proposal includes a decision chart and proposed outputs for comparing the two paths.",
+    "scope": "Proposed analysis. Candidate geometry alone cannot establish an obligatory intermediate, barrier, or transition rate.",
+    "links": [
+      [
+        "Proposal and decision chart",
+        "https://github.com/alex051107/projects/tree/main/portfolio/trpb-path-planning"
+      ]
+    ]
+  },
+  {
+    "slug": "curved-membrane-md",
+    "group": "research",
+    "title": "Curved Membrane Simulation",
+    "status": "Public lab tooling",
+    "summary": "A workflow for preparing curved lipid systems, checking structure files, and configuring GROMACS jobs on a cluster.",
+    "steps": [
+      [
+        "Generate a curved system",
+        "Use the chosen membrane input to prepare a consistent spherical structure."
+      ],
+      [
+        "Normalize the handoff files",
+        "Check coordinate formatting and molecule naming before the topology is consumed."
+      ],
+      [
+        "Set up a run",
+        "Use the repository’s example GROMACS and scheduler files as a reproducible execution starting point."
+      ],
+      [
+        "Inspect failed jobs",
+        "Group recurrent error patterns so input issues can be fixed before resubmission."
+      ]
+    ],
+    "evidence": "The public repository contains BUMPy construction scripts, GROMACS file fixers, scheduler examples, and error-log analysis.",
+    "scope": "The tooling supports simulation setup and troubleshooting. It does not claim a conclusion about curvature effects.",
+    "links": [
+      [
+        "Simulation preparation repository",
+        "https://github.com/alex051107/curved-membrane-md"
+      ]
+    ]
+  },
+  {
+    "slug": "exoplanet-data-challenge",
+    "group": "applied",
+    "title": "Exoplanet Data Challenge",
+    "status": "Public team project",
+    "summary": "A Carolina Data Challenge project using NASA archive data to explore discovery methods and compare exoplanet candidates.",
+    "steps": [
+      [
+        "Keep the raw snapshot",
+        "Record the archive data and preserve the source snapshot used for the analysis."
+      ],
+      [
+        "Build tables and comparisons",
+        "Summarize discovery methods and define the features used for candidate prioritization."
+      ],
+      [
+        "Validate the analysis outputs",
+        "Save machine-readable tables alongside plots and presentation materials."
+      ],
+      [
+        "Share the analysis",
+        "Use the team’s dashboard and reports to walk a reader from source data to the comparison."
+      ]
+    ],
+    "evidence": "The public repository includes analysis scripts, source snapshots, results, a Plotly webapp, and presentation materials.",
+    "scope": "A team hackathon project. Any habitability ranking is exploratory and depends on the selected features and assumptions.",
+    "links": [
+      [
+        "Analysis and dashboard repository",
+        "https://github.com/alex051107/Hackathon-data"
+      ]
+    ]
+  },
+  {
+    "slug": "bee-forecasting",
+    "group": "applied",
+    "title": "Bee Colony Forecasting",
+    "status": "Earlier prototype",
+    "summary": "A documented prototype for aligning colony survey data with weather covariates and comparing forecasts over time.",
+    "steps": [
+      [
+        "Collect survey and weather data",
+        "Retain a source record for the colony panel and the selected weather covariates."
+      ],
+      [
+        "Build a forecast table",
+        "Align observations, lagged values, and rolling summaries around the target timestamp."
+      ],
+      [
+        "Compare forecast horizons",
+        "Use rolling-origin evaluation to avoid assessing a model against its training period."
+      ],
+      [
+        "Inspect diagnostics",
+        "Use the documented metrics and visualization design to compare performance and residuals."
+      ]
+    ],
+    "evidence": "The public repository describes the data sources, forecast interfaces, and intended diagnostics.",
+    "scope": "The project is preserved as earlier prototype work. The documentation alone does not verify every proposed model run.",
+    "links": [
+      [
+        "Public project notes",
+        "https://github.com/alex051107/projects/tree/main/bee_forecasting"
+      ]
+    ]
+  },
+  {
+    "slug": "water-level-forecasting",
+    "group": "applied",
+    "title": "Water Level Forecasting",
+    "status": "Earlier prototype",
+    "summary": "A hydrology prototype for comparing time-series baselines on public river-gauge records.",
+    "steps": [
+      [
+        "Ingest gauge observations",
+        "Convert timestamped water-level measurements into a consistent time series."
+      ],
+      [
+        "Build time-aware features",
+        "Add lagged levels, rolling summaries, and aligned weather inputs."
+      ],
+      [
+        "Compare forecast methods",
+        "Use rolling-origin splits and keep the horizon attached to each error measurement."
+      ],
+      [
+        "Save the diagnostics",
+        "Document the forecast and metrics outputs used for later inspection."
+      ]
+    ],
+    "evidence": "The public project notes describe USGS inputs, weather features, baselines, and the reporting interface.",
+    "scope": "This is an earlier project outline. It gives no guarantee of performance or reliability on unseen rivers or during extreme events.",
+    "links": [
+      [
+        "Public project notes",
+        "https://github.com/alex051107/projects/tree/main/water_level_forecasting"
+      ]
+    ]
+  },
+  {
+    "slug": "virtual-screening-prototype",
+    "group": "applied",
+    "title": "Virtual Screening Prototype",
+    "status": "Earlier prototype",
+    "summary": "A historical project on keeping a computational screening workflow reproducible from candidate records to ranked output.",
+    "steps": [
+      [
+        "Define comparable inputs",
+        "Record candidate identifiers and keep the configuration with the source dataset."
+      ],
+      [
+        "Keep intermediate provenance",
+        "Preserve associations between candidates, the methods that produced intermediate records, and the underlying inputs."
+      ],
+      [
+        "Compare rankings",
+        "Distinguish computational ranking from a measured biological outcome."
+      ],
+      [
+        "Report assumptions",
+        "Keep ranking assumptions and method limitations visible to a reviewer."
+      ]
+    ],
+    "evidence": "The public portfolio records this as an earlier prototype.",
+    "scope": "An archival methods entry. No experimental activity, safety, or efficacy claim is made here.",
+    "links": [
+      [
+        "Public portfolio archive",
+        "https://github.com/alex051107/projects#earlier-prototypes"
+      ]
+    ]
+  }
+]
