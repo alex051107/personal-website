@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dynamics Atlas Research Engineering Case Study — Zhenpeng Liu</title>
   <meta name="description" content="How Dynamics Atlas turns molecular-data comparability rules into deterministic validation gates, routed analysis, and reviewable evidence records.">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/research/dynamics-atlas.html">
@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://alex051107.github.io/personal-website/images/project-visuals/dynamics-atlas-editorial.jpg">
   <meta property="og:image:alt" content="Editorial model of molecular evidence formats passing through compatibility gates">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
   <script defer src="../js/site-motion.js?v=a5743fd"></script>
   <script defer src="../js/project-films.js?v=e3c2a12"></script>
 </head>
@@ -42,7 +42,7 @@
             <a class="case-back" href="../projects/">← All projects</a>
             <p class="eyebrow">Research engineering case study · Collaboration prototype</p>
             <h1>Dynamics Atlas</h1>
-            <p class="case-hero__lead">Scientific data integration is a claim that two sources can support the same analysis. Dynamics Atlas makes that claim executable: an Agent may locate evidence, while deterministic gates check identity, rights, mapping, coverage, meaning, and maturity.</p>
+            <p class="case-hero__lead">Two molecular datasets can look compatible while using different residue numbering or measuring different things. In Dynamics Atlas, the agent can propose a data source. The surrounding software checks whether the comparison is allowed and records either the evidence for proceeding or the reason to stop.</p>
             <div class="case-hero__actions">
               <a class="button button--primary" href="https://github.com/alex051107/projects/tree/main/scientific_evidence_harness" target="_blank" rel="noopener noreferrer">Open public harness <span aria-hidden="true">↗</span></a>
               <a class="button" href="#evaluation">See recorded tests <span aria-hidden="true">↓</span></a>
@@ -87,7 +87,7 @@
       <section class="case-section section-shell" id="problem">
         <header class="case-section__label" data-reveal="rise">
           <p>01 / Problem</p>
-          <h2>Data integration is a scientific claim, not just a format conversion.</h2>
+          <h2>When can two datasets support the same analysis?</h2>
         </header>
         <div class="case-section__body prose" data-reveal="rise">
           <p>An NMR ensemble, a molecular-dynamics trajectory, and a generated structure may all contain coordinates for the same protein. They do not automatically share the same residue numbering, experimental conditions, measurement meaning, time coverage, or allowed inference.</p>
@@ -102,7 +102,7 @@
       <section class="case-section case-section--tinted" id="system">
         <header class="case-section__label section-shell" data-reveal="rise">
           <p>02 / System</p>
-          <h2>Every source passes ordered, fail-closed gates.</h2>
+          <h2>How the software checks each source</h2>
         </header>
         <div class="section-shell case-section__wide">
           <figure class="project-diagram" aria-labelledby="dynamics-flow-caption" data-reveal="rise">
@@ -133,7 +133,7 @@
       <section class="case-section section-shell" id="decisions">
         <header class="case-section__label" data-reveal="rise">
           <p>03 / Decisions</p>
-          <h2>The collaboration keeps scientific authority outside the Agent.</h2>
+          <h2>Which decisions belong to a scientist?</h2>
         </header>
         <div class="case-section__body decision-stack">
           <article class="decision-card" data-reveal="pop">
@@ -169,7 +169,7 @@
       <section class="case-section case-section--tinted" id="evaluation">
         <header class="case-section__label section-shell" data-reveal="rise">
           <p>04 / Evaluation</p>
-          <h2>Two test sets answer two different questions.</h2>
+          <h2>What the two test sets cover</h2>
         </header>
         <div class="section-shell case-section__wide">
           <div class="metric-band metric-band--dynamics" data-reveal="pop">
@@ -207,7 +207,7 @@
       <section class="case-section section-shell" id="scope">
         <header class="case-section__label" data-reveal="rise">
           <p>05 / Scope</p>
-          <h2>The software can enforce a comparison contract. It cannot make the contract scientifically universal.</h2>
+          <h2>Where the compatibility checks apply</h2>
         </header>
         <div class="case-section__body scope-grid">
           <article class="scope-card scope-card--current" data-reveal="pop">

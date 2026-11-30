@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>ExcelBench A/B/C — Zhenpeng Liu</title>
-  <meta name="description" content="A spreadsheet-agent benchmark with separate tracks for formula modeling, data analysis, and document-to-workbook extraction.">
+  <meta name="description" content="Evaluates spreadsheet agents across three separate tracks covering calculations, data analysis and turning documents into workbooks.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/excelbench.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,27 +28,27 @@
     <header class="catalog-masthead catalog-case-head">
       <div>
         <a class="case-back" href="./#benchmarks">← Benchmarks &amp; evaluation</a>
-        <p class="catalog-kicker">Public sample release</p>
+        <p class="catalog-kicker">Public example</p>
         <h1>ExcelBench A/B/C</h1>
-        <p>A spreadsheet-agent benchmark with separate tracks for formula modeling, data analysis, and document-to-workbook extraction.</p>
+        <p>Evaluates spreadsheet agents across three separate tracks covering calculations, data analysis and turning documents into workbooks.</p>
       </div>
       <figure><img src="../images/project-visuals/excelbench-portfolio.webp" alt="Concept artwork of three types of spreadsheet source material entering a workbook inspection station" width="1200" height="800" decoding="async"></figure>
     </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
         <li><h3>Choose the task family</h3><p>Start with the source material and identify the business decision the workbook must support.</p></li>
-        <li><h3>Specify the artifact</h3><p>Define expected formulas, tables, provenance, units, and output format for the selected track.</p></li>
+        <li><h3>Define the workbook to submit</h3><p>Define expected formulas, tables, provenance, units, and output format for the selected track.</p></li>
         <li><h3>Score the workbook</h3><p>Run deterministic checks on the answer and review criteria that require semantic judgment.</p></li>
         <li><h3>Inspect the run</h3><p>Read the scores together with the scorer version, reference answers, and traces for that task.</p></li>
       </ol>
     </section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
-      <div><h2 id="evidence-title">Evidence</h2><p>The public Office demo includes three task packages, one per track, and a recorded pass@1 for each of three systems. The three reference workbooks are linked through the release.</p></div>
-      <div><h2>Scope</h2><p>This sample documents three tasks under a particular scorer. It does not estimate repeated-trial reliability for the larger benchmark.</p></div>
+      <div><h2 id="evidence-title">Evidence</h2><p>The public Office demo contains three tasks, their reference workbooks and one recorded attempt per system on each task.</p></div>
+      <div><h2>Scope</h2><p>The public release covers three tasks and one recorded attempt per system on each task. Repeated trials would be needed to estimate reliability across the benchmark.</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
         <li><a class="portfolio-link" href="https://github.com/alex051107/office-demo-20261023" target="_blank" rel="noopener noreferrer">Public task packages and recorded scores</a></li>
         <li><a class="portfolio-link" href="excelbench-modeling.html">Track A · Modeling</a></li>

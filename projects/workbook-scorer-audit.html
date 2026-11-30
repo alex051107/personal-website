@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>Workbook Scorer Audit — Zhenpeng Liu</title>
-  <meta name="description" content="A scoring audit that distinguishes a genuinely incorrect workbook from a correct result the evaluator failed to locate.">
+  <meta name="description" content="Some workbooks scored zero because the scorer missed a value that was already there. I traced those failures and rechecked the saved answers.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/workbook-scorer-audit.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,26 +28,26 @@
     <header class="catalog-masthead catalog-case-head">
       <div>
         <a class="case-back" href="./#benchmarks">← Benchmarks &amp; evaluation</a>
-        <p class="catalog-kicker">Methods case study</p>
+        <p class="catalog-kicker">Method note</p>
         <h1>Workbook Scorer Audit</h1>
-        <p>A scoring audit that distinguishes a genuinely incorrect workbook from a correct result the evaluator failed to locate.</p>
+        <p>Some workbooks scored zero because the scorer missed a value that was already there. I traced those failures and rechecked the saved answers.</p>
       </div>
     </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
-        <li><h3>Pin the evidence</h3><p>Record the exact answer artifact, package version, and scorer version before comparing scores.</p></li>
+        <li><h3>Save the answer and scorer version</h3><p>Record the exact answer artifact, package version, and scorer version before comparing scores.</p></li>
         <li><h3>Trace missed credit</h3><p>Follow the failing criterion to the expected sheet, cell, or evidence location. Check whether an equivalent result is present.</p></li>
-        <li><h3>Replay one answer</h3><p>Score the same artifact with both evaluator versions to isolate the effect of the scorer revision.</p></li>
-        <li><h3>Turn the finding into a regression</h3><p>Keep the revised reader paired with a fixture that still rejects substantively wrong workbooks.</p></li>
+        <li><h3>Score the same answer again</h3><p>Score the same artifact with both evaluator versions to isolate the effect of the scorer revision.</p></li>
+        <li><h3>Add a test for the fix</h3><p>Keep the revised reader paired with a fixture that still rejects substantively wrong workbooks.</p></li>
       </ol>
     </section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
-      <div><h2 id="evidence-title">Evidence</h2><p>TaskFactory’s public README describes a retained-deliverable audit where some scores changed after workbook-layout and evidence-location read errors were fixed. The Office sample separately documents a versioned evaluator.</p></div>
-      <div><h2>Scope</h2><p>The public case describes audit mechanics. The underlying research workbooks and their case-level findings stay private.</p></div>
+      <div><h2 id="evidence-title">Evidence</h2><p>In the published audit of 432 saved workbook submissions, 83 that originally scored zero earned a positive score after the script was fixed. The team rescored existing answers without running the agent again.</p></div>
+      <div><h2>Scope</h2><p>The audit measures score changes on saved answers after a scoring-script fix. Model accuracy would need a separate check.</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
         <li><a class="portfolio-link" href="https://github.com/alex051107/agent-taskfactory-public#results-from-the-research-deployment" target="_blank" rel="noopener noreferrer">Public audit summary</a></li>
         <li><a class="portfolio-link" href="https://github.com/alex051107/office-demo-20261023" target="_blank" rel="noopener noreferrer">Public scorer example</a></li>

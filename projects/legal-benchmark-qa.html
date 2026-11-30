@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>Legal Benchmark QA — Zhenpeng Liu</title>
-  <meta name="description" content="A fictional contract comparison that distinguishes a wrong answer from a task that was impossible to answer as written.">
+  <meta name="description" content="Uses a fictional contract comparison to show when a bad answer should lose credit and when a missing source should stop scoring.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/legal-benchmark-qa.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,27 +28,27 @@
     <header class="catalog-masthead catalog-case-head">
       <div>
         <a class="case-back" href="./#benchmarks">← Benchmarks &amp; evaluation</a>
-        <p class="catalog-kicker">Fictional walkthrough</p>
+        <p class="catalog-kicker">Synthetic example</p>
         <h1>Legal Benchmark QA</h1>
-        <p>A fictional contract comparison that distinguishes a wrong answer from a task that was impossible to answer as written.</p>
+        <p>Uses a fictional contract comparison to show when a bad answer should lose credit and when a missing source should stop scoring.</p>
       </div>
       <figure><img src="../images/project-visuals/legal-benchmark-qa.webp" alt="Diagram of a fictional contract comparison and the response-error and task-defect branches" width="1600" height="759" decoding="async"></figure>
     </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
         <li><h3>Write a verifiable prompt</h3><p>Supply both clause versions and ask for the direction of the change, the unchanged cadence, and citations.</p></li>
-        <li><h3>Review blind</h3><p>Answer using the supplied excerpts, then check whether each scoring criterion is supported.</p></li>
+        <li><h3>Try the task with the supplied files</h3><p>Answer using the supplied excerpts, then check whether each scoring criterion is supported.</p></li>
         <li><h3>Diagnose the failure</h3><p>With both excerpts available, reversing the direction loses credit. With one excerpt missing, hold scoring.</p></li>
         <li><h3>Repair and recheck</h3><p>Version the corrected packet and repeat blind review to establish that it is answerable.</p></li>
       </ol>
     </section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
       <div><h2 id="evidence-title">Evidence</h2><p>The published example uses a reporting-day change from Monday to Wednesday and shows how omitting one clause changes the evaluation decision.</p></div>
-      <div><h2>Scope</h2><p>Fictional materials illustrate task quality control. They contain no client documents or legal advice.</p></div>
+      <div><h2>Scope</h2><p>The two contract excerpts are fictional. The example tests whether the task is answerable from the supplied text.</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
         <li><a class="portfolio-link" href="https://github.com/alex051107/projects/tree/main/portfolio/legal-benchmark-qa" target="_blank" rel="noopener noreferrer">Public case and workflow diagram</a></li>
         <li><a class="portfolio-link" href="./#benchmarks">Browse benchmarks &amp; evaluation <span aria-hidden="true">↗</span></a></li>

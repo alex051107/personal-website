@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>Spreadsheet Workflow Diagnostics — Zhenpeng Liu</title>
-  <meta name="description" content="A synthetic workflow shows how to locate where a spreadsheet first departed from a revised user requirement.">
+  <meta name="description" content="A spreadsheet can look right in the end even if the agent used the wrong rule earlier. This example shows how to find that step.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/spreadsheet-workflow-diagnostics.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,26 +28,26 @@
     <header class="catalog-masthead catalog-case-head">
       <div>
         <a class="case-back" href="./#benchmarks">← Benchmarks &amp; evaluation</a>
-        <p class="catalog-kicker">Research design</p>
+        <p class="catalog-kicker">Research proposal</p>
         <h1>Spreadsheet Workflow Diagnostics</h1>
-        <p>A synthetic workflow shows how to locate where a spreadsheet first departed from a revised user requirement.</p>
+        <p>A spreadsheet can look right in the end even if the agent used the wrong rule earlier. This example shows how to find that step.</p>
       </div>
     </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
         <li><h3>Record the requirement</h3><p>A fictional user replaces a gross-sales threshold with a net-sales threshold before processing starts.</p></li>
         <li><h3>Save intermediate outputs</h3><p>Retain the table after each operation so a reviewer can inspect the rows and fields used.</p></li>
-        <li><h3>Find the first divergence</h3><p>If the first filter uses the old gross-sales field, mark that operation as the earliest supported error.</p></li>
+        <li><h3>Find the first wrong step</h3><p>If the first filter uses the old gross-sales field, mark that operation as the earliest supported error.</p></li>
         <li><h3>Check for recovery</h3><p>If a later operation rebuilds the input and applies the correct filter, record the recovery separately.</p></li>
       </ol>
     </section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
       <div><h2 id="evidence-title">Evidence</h2><p>The example shows how a wrong first operation can be visible even when a later step repairs the output. The example is synthetic and illustrates the proposed diagnosis.</p></div>
-      <div><h2>Scope</h2><p>Research design. It does not establish evaluator accuracy or cover requirement changes during spreadsheet execution.</p></div>
+      <div><h2>Scope</h2><p>The proposal covers a requirement revised before processing starts. Measuring how well the method detects errors would take a separate study.</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
         <li><a class="portfolio-link" href="benchmark-qa-demo.html">Related benchmark checker</a></li>
         <li><a class="portfolio-link" href="./#benchmarks">Browse benchmarks &amp; evaluation <span aria-hidden="true">↗</span></a></li>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HSP90 LiGaMD Research Method Note — Zhenpeng Liu</title>
   <meta name="description" content="A research method note on replica-aware LiGaMD feature construction, exact-ligand grouped evaluation, and why the current N31 result did not select a model.">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/research/ligamd-pkoff.html">
@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://alex051107.github.io/personal-website/images/project-visuals/hsp90-ligamd-editorial.jpg">
   <meta property="og:image:alt" content="Editorial model of three simulation replicas becoming one system-level record">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
   <script defer src="../js/site-motion.js?v=a5743fd"></script>
   <script defer src="../js/project-films.js?v=e3c2a12"></script>
 </head>
@@ -42,7 +42,7 @@
             <a class="case-back" href="../projects/">← All projects</a>
             <p class="eyebrow">Research method note · UNC Miao Lab</p>
             <h1>HSP90 / LiGaMD</h1>
-            <p class="case-hero__lead">Affinity describes equilibrium binding; dissociation kinetics describe how quickly a ligand–target complex breaks apart. This project asks whether LiGaMD-derived features can help rank assay-derived pKoff without treating thousands of correlated frames as independent labels.</p>
+            <p class="case-hero__lead">Can measurements from a simulation help predict how fast a ligand detaches in an experiment? I combine repeated simulations into one record per protein–ligand system and test those measurements against experimental pKoff values. I keep related systems together when splitting the data so closely related systems stay on one side of the split.</p>
             <div class="case-hero__actions">
               <a class="button button--primary" href="https://github.com/alex051107/ligamd-pkoff-toolkit" target="_blank" rel="noopener noreferrer">Open analysis toolkit <span aria-hidden="true">↗</span></a>
               <a class="button" href="https://github.com/alex051107/projects/tree/main/trajectory_event_harness" target="_blank" rel="noopener noreferrer">Open event harness <span aria-hidden="true">↗</span></a>
@@ -87,7 +87,7 @@
       <section class="case-section section-shell" id="problem">
         <header class="case-section__label" data-reveal="rise">
           <p>01 / Problem</p>
-          <h2>The scientific target lives at the protein–ligand system level.</h2>
+          <h2>Each protein–ligand system is one example</h2>
         </header>
         <div class="case-section__body prose" data-reveal="rise">
           <p>Binding kinetics can add information that equilibrium affinity alone does not provide. Here, the experimental target is assay-derived pKoff; the modeling question is whether simulation-derived features add a stable ranking signal.</p>
@@ -103,7 +103,7 @@
       <section class="case-section case-section--tinted" id="method">
         <header class="case-section__label section-shell" data-reveal="rise">
           <p>02 / Method</p>
-          <h2>Build one auditable row for each protein–ligand system.</h2>
+          <h2>How I combine simulation runs</h2>
         </header>
         <div class="section-shell case-section__wide">
           <figure class="project-diagram" aria-labelledby="ligamd-flow-caption" data-reveal="rise">
@@ -133,7 +133,7 @@
       <section class="case-section section-shell" id="decisions">
         <header class="case-section__label" data-reveal="rise">
           <p>03 / Decisions</p>
-          <h2>The evaluation starts before a model is fitted.</h2>
+          <h2>How I keep related examples together in a test</h2>
         </header>
         <div class="case-section__body decision-stack">
           <article class="decision-card" data-reveal="pop">
@@ -178,7 +178,7 @@
       <section class="case-section case-section--tinted" id="evaluation">
         <header class="case-section__label section-shell" data-reveal="rise">
           <p>04 / Evaluation</p>
-          <h2>The lowest MAE was not enough to select a model.</h2>
+          <h2>Why the lowest error was insufficient</h2>
         </header>
         <div class="section-shell case-section__wide">
           <div class="metric-band metric-band--ligamd" data-reveal="pop">
@@ -219,7 +219,7 @@
       <section class="case-section section-shell" id="scope">
         <header class="case-section__label" data-reveal="rise">
           <p>05 / Scope</p>
-          <h2>The target is experimental pKoff, not a physical rate read from simulation time.</h2>
+          <h2>What the experimental measurements represent</h2>
         </header>
         <div class="case-section__body scope-grid">
           <article class="scope-card scope-card--current" data-reveal="pop">

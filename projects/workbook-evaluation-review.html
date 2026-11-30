@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>Workbook Evaluation Review — Zhenpeng Liu</title>
-  <meta name="description" content="A review workflow that keeps workbook requirements, available reference files, scored records, and original answer artifacts aligned.">
+  <meta name="description" content="I trace a workbook score back to the saved answer, the reference file and the exact version of the scoring code.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/workbook-evaluation-review.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,26 +28,26 @@
     <header class="catalog-masthead catalog-case-head">
       <div>
         <a class="case-back" href="./#benchmarks">← Benchmarks &amp; evaluation</a>
-        <p class="catalog-kicker">Methods case study</p>
+        <p class="catalog-kicker">Method note</p>
         <h1>Workbook Evaluation Review</h1>
-        <p>A review workflow that keeps workbook requirements, available reference files, scored records, and original answer artifacts aligned.</p>
+        <p>I trace a workbook score back to the saved answer, the reference file and the exact version of the scoring code.</p>
       </div>
     </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
-        <li><h3>Inventory the inputs</h3><p>Record the task instructions, reference workbook, and scorer for each version under review.</p></li>
-        <li><h3>Reconcile the evidence</h3><p>Match a score to the original answer and version. Mark any score whose answer artifact cannot be retrieved.</p></li>
+        <li><h3>List the required inputs</h3><p>Record the task instructions, reference workbook, and scorer for each version under review.</p></li>
+        <li><h3>Match scores to saved workbooks</h3><p>Match a score to the original answer and version. Mark any score whose answer artifact cannot be retrieved.</p></li>
         <li><h3>Replay a fixed answer</h3><p>Re-score an existing workbook in the pinned evaluation environment with no new model generation.</p></li>
-        <li><h3>Review comparability</h3><p>Keep task revisions, different sample counts, and absent records visible in the comparison.</p></li>
+        <li><h3>Check which runs can be compared</h3><p>Keep task revisions, different sample counts, and absent records visible in the comparison.</p></li>
       </ol>
     </section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
       <div><h2 id="evidence-title">Evidence</h2><p>The published Office demo illustrates the reviewable package structure and separates release details, reference answers, and model results. A small portfolio example can be inspected independently of the larger review set.</p></div>
-      <div><h2>Scope</h2><p>This entry covers review and replay mechanics. It does not publish confidential review sets, task-level findings, or acceptance status.</p></div>
+      <div><h2>Scope</h2><p>The public example illustrates how to review and replay stored answers. Each published score is tied to its answer and evaluator version.</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
         <li><a class="portfolio-link" href="https://github.com/alex051107/office-demo-20261023" target="_blank" rel="noopener noreferrer">Public package structure</a></li>
         <li><a class="portfolio-link" href="workbook-scorer-audit.html">Related workbook scoring audit</a></li>

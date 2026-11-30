@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>Career Agent Harness — Zhenpeng Liu</title>
-  <meta name="description" content="A local control plane that turns structured job-search state into a reviewed daily queue.">
+  <meta name="description" content="A local job-search assistant checks deadlines and readiness, then suggests which steps to take today.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/career-agent-harness.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,26 +28,26 @@
     <header class="catalog-masthead catalog-case-head">
       <div>
         <a class="case-back" href="./#ai-tools">← AI tools &amp; workflows</a>
-        <p class="catalog-kicker">Public synthetic harness</p>
+        <p class="catalog-kicker">Public prototype</p>
         <h1>Career Agent Harness</h1>
-        <p>A local control plane that turns structured job-search state into a reviewed daily queue.</p>
+        <p>A local job-search assistant checks deadlines and readiness, then suggests which steps to take today.</p>
       </div>
     </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
         <li><h3>Read local records</h3><p>Validate jobs, contacts, deadlines, activity, and evidence against explicit schemas.</p></li>
-        <li><h3>Check freshness</h3><p>Hold stale records and expired deadlines until their primary sources are verified.</p></li>
-        <li><h3>Schedule eligible work</h3><p>Prioritize time-sensitive assessments and interviews within a fixed daily capacity.</p></li>
+        <li><h3>Check deadlines and source dates</h3><p>Hold stale records and expired deadlines until their primary sources are verified.</p></li>
+        <li><h3>Prioritize ready tasks</h3><p>Prioritize time-sensitive assessments and interviews within a fixed daily capacity.</p></li>
         <li><h3>Review and export</h3><p>Keep external actions user-confirmed and emit only allowed aggregate fields in a public snapshot.</p></li>
       </ol>
     </section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
       <div><h2 id="evidence-title">Evidence</h2><p>The public harness includes synthetic state and regression checks for readiness gaps, priorities, privacy, and state preservation.</p></div>
-      <div><h2>Scope</h2><p>The harness proposes work. External actions require human confirmation in the documented public implementation.</p></div>
+      <div><h2>Scope</h2><p>The demo proposes a queue for review. A person confirms any action that goes outside the local tool.</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
         <li><a class="portfolio-link" href="https://github.com/alex051107/projects/tree/main/career_agent_harness" target="_blank" rel="noopener noreferrer">Harness and regression tests</a></li>
         <li><a class="portfolio-link" href="./#ai-tools">Browse ai tools &amp; workflows <span aria-hidden="true">↗</span></a></li>

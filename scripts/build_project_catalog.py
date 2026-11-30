@@ -37,7 +37,7 @@ def document(title: str, description: str, canonical: str, content: str, css: st
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>{escape(title)} — Zhenpeng Liu</title>
   <meta name="description" content="{escape(description)}">
   <link rel="canonical" href="{escape(canonical)}">
@@ -102,7 +102,7 @@ def render_index(catalog: list[dict], css: str) -> str:
     content = f'''    <header class="catalog-masthead">
       <a class="case-back" href="../#work">← Portfolio home</a>
       <h1>All projects</h1>
-      <p>Benchmark design, AI workflows, scientific computing, and earlier data projects. Each entry has its own workflow and evidence.</p>
+      <p>Read how I test AI agents, build applications around them and work with scientific data.</p>
       <nav class="catalog-jumps" aria-label="Project categories">{navigation}</nav>
     </header>
 {chr(10).join(sections)}'''
@@ -125,6 +125,22 @@ def render_case(case: dict, css: str) -> str:
         f'''        <li><h3>{escape(title)}</h3><p>{escape(detail)}</p></li>'''
         for title, detail in case["steps"]
     )
+    notes = case.get("notes", [])
+    note_links = "".join(
+        f'<a class="portfolio-link" href="#{escape(note["id"])}">{escape(note["title"])}</a>'
+        for note in notes
+    )
+    note_nav = (
+        f'<nav class="catalog-jumps" aria-label="Case study contents">{note_links}</nav>'
+        if notes else ""
+    )
+    note_sections = []
+    for note in notes:
+        paragraphs = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in note["body"])
+        note_sections.append(
+            f'    <section class="catalog-note" id="{escape(note["id"])}">'
+            f'<h2>{escape(note["title"])}</h2><div>{paragraphs}</div></section>'
+        )
     sources = "\n".join(
         f'        <li>{source_link(label, url)}</li>' for label, url in case["links"]
     )
@@ -134,20 +150,20 @@ def render_case(case: dict, css: str) -> str:
         <p class="catalog-kicker">{label}</p>
         <h1>{subject}</h1>
         <p>{summary}</p>
-      </div>
+{f"        {note_nav}" + chr(10) if note_nav else ""}      </div>
 {picture}    </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
 {steps}
       </ol>
     </section>
-    <section class="catalog-evidence" aria-labelledby="evidence-title">
+{chr(10).join(note_sections) + chr(10) if notes else ""}    <section class="catalog-evidence" aria-labelledby="evidence-title">
       <div><h2 id="evidence-title">Evidence</h2><p>{escape(case["evidence"])}</p></div>
       <div><h2>Scope</h2><p>{escape(case["scope"])}</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
 {sources}
         <li><a class="portfolio-link" href="./#{group}">Browse {escape(GROUPS[group].lower())} <span aria-hidden="true">↗</span></a></li>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zhenpeng Liu — AI Evaluation &amp; Scientific Software</title>
   <meta name="description" content="Zhenpeng Liu builds AI benchmarks, scoring tools, and scientific software at UNC Chapel Hill.">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/">
@@ -53,7 +53,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="css/styles.css?v=4f9f70b">
   <script defer src="js/vendor/gsap.min.js?v=3c73d76"></script>
   <script defer src="js/vendor/anime.umd.min.js?v=6c1a3ca"></script>
   <script type="module" src="js/hero-station.js?v=d2ad4e7"></script>
@@ -71,7 +71,7 @@
       </a>
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="#work">Work</a>
-        <a href="#about">About</a>
+        <a href="#approach">Approach</a>
         <a class="primary-nav__contact" href="mailto:liualex@unc.edu">Contact ↗</a>
       </nav>
     </div>
@@ -81,20 +81,41 @@
     <section class="index-opening" id="top" aria-labelledby="intro-title">
       <div class="section-shell index-opening__grid">
         <div class="index-opening__copy">
-          <p class="index-opening__identity">AI evaluation &amp; scientific software</p>
-          <h1 id="intro-title">Zhenpeng Liu</h1>
-          <p class="index-opening__lede">I build AI benchmarks and scientific software for working with evidence and molecular data.</p>
-          <p class="index-opening__meta">Computer Science &amp; Biology · UNC Chapel Hill</p>
+          <figure class="index-opening__portrait">
+            <div class="index-opening__portrait-frame">
+              <img src="images/portrait-editorial-v7.webp" alt="Portrait of Zhenpeng Liu" width="960" height="1200" decoding="async">
+            </div>
+            <figcaption><strong>Zhenpeng Liu</strong><span>Computer Science &amp; Biology · UNC Chapel Hill</span></figcaption>
+          </figure>
+          <h1 id="intro-title">AI agents <span>you can test.</span></h1>
+          <p class="index-opening__lede">I build the software around AI agents, from tool access and failure records to the benchmarks used to test them.</p>
           <div class="portfolio-actions">
-            <a class="portfolio-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
-            <a class="portfolio-link" href="https://github.com/alex051107" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="portfolio-primary" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+            <a class="portfolio-link" href="#approach">How I design agents <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="index-opening__portrait">
-          <div class="index-opening__portrait-frame">
-            <img src="images/portrait-editorial-v7.webp" alt="Portrait of Zhenpeng Liu" width="960" height="1200" fetchpriority="high" decoding="async">
+        <figure class="opening-proof" aria-labelledby="opening-proof-title">
+          <figcaption>
+            <strong id="opening-proof-title">TaskFactory</strong>
+            <a href="projects/taskfactory.html#example">Read the example <span aria-hidden="true">→</span></a>
+          </figcaption>
+          <div class="opening-proof__example">
+            <table>
+              <caption>Example · Check a net sales calculation</caption>
+              <tbody>
+                <tr><th scope="row">Order total</th><td>$100.00</td></tr>
+                <tr><th scope="row">Refund</th><td>−$20.00</td></tr>
+                <tr class="opening-proof__result"><th scope="row">Expected net sales</th><td>$80.00</td></tr>
+              </tbody>
+            </table>
           </div>
-          <figcaption><span>Zhenpeng Liu / 刘振鹏</span><span>Chapel Hill, NC</span></figcaption>
+          <div class="opening-proof__audit">
+            <a href="projects/workbook-scorer-audit.html">Published scoring audit <span aria-hidden="true">↗</span></a>
+            <dl>
+              <div><dt>Submissions audited</dt><dd>432</dd></div>
+              <div><dt>Zero scores corrected</dt><dd>83</dd></div>
+            </dl>
+          </div>
         </figure>
       </div>
     </section>
@@ -105,12 +126,15 @@
         <a class="portfolio-link" href="projects/">All projects <span aria-hidden="true">↗</span></a>
       </div>
       <div class="portfolio-projects">
-        <article class="portfolio-project">
+        <article class="portfolio-project portfolio-project--feature">
           <a class="portfolio-project__link" href="projects/taskfactory.html" aria-labelledby="portfolio-taskfactory-title">
             <img src="images/project-visuals/taskfactory-portfolio.webp" alt="Concept artwork of a task production line with a returning review rail" width="1200" height="800" loading="lazy" decoding="async">
-            <p class="portfolio-project__field">AI benchmark engineering</p>
-            <h3 id="portfolio-taskfactory-title">TaskFactory <span aria-hidden="true">↗</span></h3>
-            <p>Building benchmark tasks that can pass blind review, survive scorer checks, and be revised from model traces.</p>
+            <div class="portfolio-feature-copy">
+              <p class="portfolio-project__field">Agent evaluation</p>
+              <h3 id="portfolio-taskfactory-title">TaskFactory <span aria-hidden="true">→</span></h3>
+              <p>A correct workbook can get a zero if the scorer looks in the wrong place. I worked on finding these errors and tracing each failure to the task, the scorer, or the agent.</p>
+              <span class="portfolio-feature-link">Read the case study <span aria-hidden="true">→</span></span>
+            </div>
           </a>
         </article>
         <article class="portfolio-project">
@@ -118,7 +142,7 @@
             <img src="images/project-visuals/excelbench-portfolio.webp" alt="Concept artwork of three source materials entering a workbook inspection station" width="1200" height="800" loading="lazy" decoding="async">
             <p class="portfolio-project__field">Spreadsheet-agent evaluation</p>
             <h3 id="portfolio-excelbench-title">ExcelBench A/B/C <span aria-hidden="true">↗</span></h3>
-            <p>Three tracks for calculation models, financial analysis, and document-to-workbook extraction.</p>
+            <p>Can an agent turn financial statements, regulations and source documents into a workbook someone else can check?</p>
           </a>
         </article>
         <article class="portfolio-project">
@@ -126,15 +150,7 @@
             <img src="images/project-visuals/dynamics-atlas-index-v4.webp" alt="Concept illustration of two molecular data paths meeting at a series of gates" width="1200" height="800" loading="lazy" decoding="async">
             <p class="portfolio-project__field">Research engineering</p>
             <h3 id="portfolio-dynamics-title">Dynamics Atlas <span aria-hidden="true">↗</span></h3>
-            <p>Checking whether two molecular datasets can support the same analysis.</p>
-          </a>
-        </article>
-        <article class="portfolio-project">
-          <a class="portfolio-project__link" href="research/ligamd-pkoff.html" aria-labelledby="portfolio-hsp90-title">
-            <img src="images/project-visuals/hsp90-ligamd-index-v4.webp" alt="Concept illustration of three simulation replicas feeding one evaluation unit" width="1200" height="800" loading="lazy" decoding="async">
-            <p class="portfolio-project__field">Molecular simulation &amp; ML</p>
-            <h3 id="portfolio-hsp90-title">HSP90 / LiGaMD <span aria-hidden="true">↗</span></h3>
-            <p>Turning simulation replicas into features for evaluating models against experimental pKoff.</p>
+            <p>Before comparing two molecular datasets, the software checks if they measure the same thing and can be used together.</p>
           </a>
         </article>
         <article class="portfolio-project">
@@ -142,7 +158,7 @@
             <img src="images/project-visuals/evidenceops-index-v4.webp" alt="Concept illustration of a source document passing through a sequence of evidence checks" width="1200" height="800" loading="lazy" decoding="async">
             <p class="portfolio-project__field">AI evidence engineering</p>
             <h3 id="portfolio-evidence-title">EvidenceOps <span aria-hidden="true">↗</span></h3>
-            <p>Tracing a scientific claim back to the passage that supports it.</p>
+            <p>A reviewer can trace an extracted scientific claim to the exact passage and check the conditions around it.</p>
           </a>
         </article>
         <article class="portfolio-project">
@@ -150,7 +166,7 @@
             <img src="images/project-visuals/careplan-index-v4.webp" alt="Concept illustration of a draft moving through review stations to a human decision" width="1200" height="800" loading="lazy" decoding="async">
             <p class="portfolio-project__field">Backend workflow</p>
             <h3 id="portfolio-careplan-title">CarePlan <span aria-hidden="true">↗</span></h3>
-            <p>A prototype that routes AI-generated drafts from synthetic cases to human review.</p>
+            <p>The app uses fictional orders to show what happens when a case fails an eligibility check or a draft needs human approval.</p>
           </a>
         </article>
       </div>
@@ -160,13 +176,41 @@
       </div>
     </section>
 
+    <section class="portfolio-approach section-shell" id="approach" aria-labelledby="approach-title">
+      <header class="portfolio-section-head">
+        <h2 id="approach-title">How I design AI systems</h2>
+      </header>
+      <div class="portfolio-approach__grid">
+        <article>
+          <h3>Agent harness</h3>
+          <p>Give the agent specific tools and keep a record of what it used. In Dynamics Atlas, the agent can suggest a source. The software checks whether the two datasets can actually be compared.</p>
+          <a class="portfolio-link" href="research/dynamics-atlas.html">See Dynamics Atlas <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <h3>Evaluation</h3>
+          <p>Check the test as carefully as the answer. When a spreadsheet scores zero, I look at the workbook, the expected result and the scoring code to see where the mismatch started.</p>
+          <a class="portfolio-link" href="projects/workbook-scorer-audit.html">See the scoring audit <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <h3>Recursive self-improvement (RSI)</h3>
+          <p>I’m interested in whether an agent can learn from its own runs. TaskFactory can turn a failure into a proposed hint. The hint is tested across tasks and reviewed by a person before a later run can use it.</p>
+          <a class="portfolio-link" href="projects/taskfactory.html#learning">See the learning loop <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <h3>AI applications</h3>
+          <p>Start with the decision a person needs to make. EvidenceOps shows the passage behind a claim. CarePlan hands the reviewer a draft and gives the reviewer control over approval.</p>
+          <a class="portfolio-link" href="projects/evidenceops.html">See how claims reach review <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
     <section class="about section-shell" id="about" aria-labelledby="about-title">
       <div class="profile-layout">
         <div class="profile-copy">
           <h2 id="about-title">About me</h2>
-          <p>I study Biology and Computer Science at UNC Chapel Hill. I’m interested in the engineering behind scientific decisions: what the data supports, what the software can check, and where people need to review the result.</p>
+          <p>I study Biology and Computer Science at UNC Chapel Hill. I build AI tools and evaluators for work where the answer needs to hold up when someone checks the source.</p>
           <p>At UNC’s Miao Lab, I analyze LiGaMD trajectories and evaluate models against experimental pKoff measurements. I also contribute to Dynamics Atlas, a research collaboration examining whether different molecular datasets support the same analysis.</p>
-          <p class="profile-copy__ownership">I use AI-assisted coding during implementation. For the components described here as my work, I define the problem, choose the architecture, review failures, and interpret the recorded results. Lab and collaboration context is identified separately.</p>
+          <p class="profile-copy__ownership">In my engineering projects, I start with a concrete failure and build a test that can catch it again. My research projects use the same habit to check what the data can support.</p>
 
           <a class="portfolio-link" href="https://linkedin.com/in/zhenpeng-liu" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
@@ -214,8 +258,8 @@
 
     <section class="contribute section-shell" id="contribute">
       <div class="direction">
-        <h2>I’m looking for teams building AI for Science and scientific software.</h2>
-        <p>I’m especially interested in backend AI work where evidence, failure states, and human review have to be visible in the product.</p>
+        <h2>I’m interested in teams building AI agents and scientific software.</h2>
+        <p>I like backend work where I can trace an unreliable result to a tool call, a missing source or a decision rule, and use that evidence to fix the system.</p>
         <ul aria-label="Engineering focus">
           <li>Typed interfaces · state · retries · permissions · human review</li>
           <li>Tool boundaries · evidence checks · failure records · evaluation units</li>
@@ -350,35 +394,35 @@
             </div>
           </div>
           <figcaption>
-            <span>Continuously touring Agent Harness</span>
-            <p id="hero-station-copy">The camera continuously tours Contract, Agent, Tool, Gates, Receipt, Human, and Result. Inspect a part or run a PASS or BLOCK route; the assembled tour remains the default view.</p>
+            <span>Interactive agent harness</span>
+            <p id="hero-station-copy">Run PASS to see a comparison reach human review. Run BLOCK to see how the system records a failed check and stops the comparison.</p>
           </figcaption>
         </figure>
 
         <section class="ai-science-bridge" id="why" aria-labelledby="ai-science-title">
           <div class="ai-science-bridge__thesis">
             <p class="ai-science-bridge__label">How I approach AI for Science</p>
-            <h2 id="ai-science-title">An AI result only matters if the scientific workflow around it is clear.</h2>
+            <h2 id="ai-science-title">From a source to a decision people can check</h2>
           </div>
           <ol class="science-chain" aria-label="Shared scientific decision framework from object through bounded automation, gate, record, and authority">
             <li class="science-chain__input">
-              <span>1 · Scientific object</span>
+              <span>1 · Input</span>
               <strong>passage · molecular dataset · protein–ligand system · workflow state</strong>
             </li>
             <li class="science-chain__model">
-              <span>2 · Bounded model move</span>
+              <span>2 · What the model does</span>
               <strong>extract · draft · locate · compare</strong>
             </li>
             <li class="science-chain__gate">
-              <span>3 · Stopping gate</span>
+              <span>3 · Check</span>
               <strong>support · compatibility · completeness · state and role rules</strong>
             </li>
             <li class="science-chain__output">
-              <span>4 · Durable record</span>
+              <span>4 · What gets recorded</span>
               <strong>support record · EvidenceBundle · controlled state · model decision</strong>
             </li>
             <li class="science-chain__authority">
-              <span>5 · Authority + limit</span>
+              <span>5 · Who decides</span>
               <strong>human review · scientific boundary · explicit no-selection</strong>
             </li>
           </ol>
@@ -390,8 +434,8 @@
     <section class="decision-matrix" id="map" aria-labelledby="decision-matrix-title">
       <div class="section-shell">
         <header class="index-section-head">
-          <h2 id="decision-matrix-title">Four projects, each built around a different scientific decision.</h2>
-          <p>This is the quick comparison. The case studies below show the actual route, stage by stage.</p>
+          <h2 id="decision-matrix-title">What each project checks</h2>
+          <p>See what goes in, what the software checks and what it records.</p>
         </header>
 
         <div class="decision-matrix__frame" tabindex="0" aria-label="Comparison of the four project decisions">
@@ -410,10 +454,10 @@
               <tr>
                 <th scope="row"><a href="#dynamics-atlas">Dynamics Atlas <span>↓</span></a></th>
                 <td data-label="Decision">Can these sources support one analysis?</td>
-                <td data-label="Input">TaskPacket + two molecular datasets</td>
-                <td data-label="Automation">Locator suggestion</td>
-                <td data-label="Stop">Six compatibility gates</td>
-                <td data-label="Record">EvidenceBundle or blocked route</td>
+                <td data-label="Input">Request + two molecular datasets</td>
+                <td data-label="Automation">Suggests a source</td>
+                <td data-label="Stop">Six compatibility checks</td>
+                <td data-label="Record">Evidence record or reason to stop</td>
               </tr>
               <tr>
                 <th scope="row"><a href="#hsp90">HSP90 / LiGaMD <span>↓</span></a></th>
@@ -421,13 +465,13 @@
                 <td data-label="Input">Three replicas + assay pKoff</td>
                 <td data-label="Automation">Four-regressor comparison</td>
                 <td data-label="Stop">Completeness, grouped folds, bootstrap</td>
-                <td data-label="Record">No model selected on N31</td>
+                <td data-label="Record">No model selected from 31 systems</td>
               </tr>
               <tr>
                 <th scope="row"><a href="#evidenceops">EvidenceOps <span>↓</span></a></th>
                 <td data-label="Decision">Does this passage support this exact claim?</td>
                 <td data-label="Input">Versioned passage + context</td>
-                <td data-label="Automation">Candidate field extraction</td>
+                <td data-label="Automation">Extracts the claim</td>
                 <td data-label="Stop">Text, value, unit, or context mismatch</td>
                 <td data-label="Record">Review record or unsupported</td>
               </tr>
@@ -437,12 +481,12 @@
                 <td data-label="Input">Synthetic order + versioned state</td>
                 <td data-label="Automation">Typed draft</td>
                 <td data-label="Stop">Eligibility, schema, version, or role</td>
-                <td data-label="Record">Review-pending state + receipt</td>
+                <td data-label="Record">Draft queued for review</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="decision-matrix__note">Dynamics Atlas and HSP90 / LiGaMD operate directly on molecular data. EvidenceOps works on scientific evidence records. CarePlan is an adjacent synthetic prototype—not a clinical system.</p>
+        <p class="decision-matrix__note">The CarePlan walkthrough uses fictional orders to show what happens before a draft reaches a reviewer.</p>
       </div>
     </section>
 
@@ -599,7 +643,7 @@
                   <i><b data-mobile-stage-fill></b></i>
                 </div>
                 <button class="project-story__step" type="button" data-story-step="0" data-stage-state="READY" data-stage-owner="Source contract" data-stage-event="Versioned passage received" data-stage-outcome="Passage and experimental context stay attached" aria-pressed="true">
-                  <span>01 · Scientific object</span><strong>Keep the source passage and its conditions together.</strong><small>A query, versioned passage, source locator, supporting span, and experimental context enter as one evidence object.</small>
+                  <span>01 · Input</span><strong>Keep the source passage and its conditions together.</strong><small>A query, versioned passage, source locator, supporting span, and experimental context enter as one evidence object.</small>
                 </button>
                 <button class="project-story__step" type="button" data-story-step="1" data-stage-state="RETRIEVED" data-stage-owner="Registered search tool" data-stage-event="Candidate span retrieved" data-stage-outcome="Source text remains unchanged" aria-pressed="false">
                   <span>02 · Deterministic tool</span><strong>Retrieve without rewriting the source.</strong><small>Search returns candidate passages; it does not turn topical relevance into claim support.</small>
@@ -915,7 +959,7 @@
                   <i><b data-mobile-stage-fill></b></i>
                 </div>
                 <button class="project-story__step" type="button" data-story-step="0" data-stage-state="READY" data-stage-owner="TaskPacket contract" data-stage-event="Two molecular datasets named" data-stage-outcome="Identity, mappings, coverage, meaning, and status attached" aria-pressed="true">
-                  <span>01 · Scientific object</span><strong>Make the proposed comparison explicit.</strong><small>The TaskPacket travels with two typed datasets, source identities, mappings, coverage, measurement meaning, and status.</small>
+                  <span>01 · Input</span><strong>Make the proposed comparison explicit.</strong><small>The TaskPacket travels with two typed datasets, source identities, mappings, coverage, measurement meaning, and status.</small>
                 </button>
                 <button class="project-story__step" type="button" data-story-step="1" data-stage-state="SUGGESTED" data-stage-owner="Locator Agent sidecar" data-stage-event="Source locator suggested" data-stage-outcome="Missing input becomes needs-input; Agent cannot approve route" aria-pressed="false">
                   <span>02 · Bounded Agent move</span><strong>Suggest a locator; never choose the scientific route.</strong><small>The Agent sits beside the mainline. A missing input stops at a visible needs-input branch.</small>
@@ -1071,7 +1115,7 @@
                   <i><b data-mobile-stage-fill></b></i>
                 </div>
                 <button class="project-story__step" type="button" data-story-step="0" data-stage-state="READY" data-stage-owner="System evaluation unit" data-stage-event="Three replicas bound to one system" data-stage-outcome="Trajectories and assay pKoff share one label" aria-pressed="true">
-                  <span>01 · Scientific object</span><strong>Keep three replicas attached to one system.</strong><small>LiGaMD trajectories, Static20 descriptors, and the assay-derived pKoff describe one protein–ligand evaluation unit.</small>
+                  <span>01 · Input</span><strong>Keep three replicas attached to one system.</strong><small>LiGaMD trajectories, Static20 descriptors, and the assay-derived pKoff describe one protein–ligand evaluation unit.</small>
                 </button>
                 <button class="project-story__step" type="button" data-story-step="1" data-stage-state="FEATURED" data-stage-owner="Per-replica tools" data-stage-event="Endpoint and Dynamic10 computed" data-stage-outcome="Incomplete replicas remain out of scope" aria-pressed="false">
                   <span>02 · Per-replica tools</span><strong>Find the endpoint and compute Dynamic10 separately.</strong><small>Each replica must pass the endpoint and P512 completeness checks before its feature vector exists.</small>

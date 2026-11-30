@@ -17,6 +17,7 @@ REQUIRED_ANCHORS = {
     "why",
     "map",
     "work",
+    "approach",
     "demo",
     "walkthroughs",
     "evidenceops",

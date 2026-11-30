@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>Portable Benchmark Build Harness — Zhenpeng Liu</title>
-  <meta name="description" content="A portable build-and-review harness for moving a benchmark task from local construction to an independently checkable package.">
+  <meta name="description" content="This build tool takes a task from local authoring through blind review and produces a package someone else can check.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/portable-benchmark-harness.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,26 +28,26 @@
     <header class="catalog-masthead catalog-case-head">
       <div>
         <a class="case-back" href="./#benchmarks">← Benchmarks &amp; evaluation</a>
-        <p class="catalog-kicker">Methods case study</p>
+        <p class="catalog-kicker">Method note</p>
         <h1>Portable Benchmark Build Harness</h1>
-        <p>A portable build-and-review harness for moving a benchmark task from local construction to an independently checkable package.</p>
+        <p>This build tool takes a task from local authoring through blind review and produces a package someone else can check.</p>
       </div>
     </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
-        <li><h3>Preflight the host</h3><p>Check that the expected runtime and evaluation dependencies are present before doing any work.</p></li>
+        <li><h3>Check the computer can run the task</h3><p>Check that the expected runtime and evaluation dependencies are present before doing any work.</p></li>
         <li><h3>Separate build from review</h3><p>Hand a solver-facing packet to a separate review stage. Keep the reference materials out of the blind-review packet.</p></li>
         <li><h3>Handle a paused stage</h3><p>Preserve the current package version and distinguish a runtime interruption from a task or review failure.</p></li>
-        <li><h3>Verify a portable output</h3><p>Check the archive layout, expected artifacts, and evaluation entry point before handoff.</p></li>
+        <li><h3>Check the handoff package</h3><p>Check the archive layout, expected artifacts, and evaluation entry point before handoff.</p></li>
       </ol>
     </section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
       <div><h2 id="evidence-title">Evidence</h2><p>This entry describes the harness design and uses the released Office demo as an example of what a versioned output package looks like.</p></div>
-      <div><h2>Scope</h2><p>Public methods summary. Runtime credentials, internal package instructions, and unreleased logs stay private.</p></div>
+      <div><h2>Scope</h2><p>This is a method note about building and transferring evaluation packages. The linked release shows the shape of a public package.</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
         <li><a class="portfolio-link" href="https://github.com/alex051107/office-demo-20261023" target="_blank" rel="noopener noreferrer">Example of a released task bundle</a></li>
         <li><a class="portfolio-link" href="benchmark-runner-replay.html">Related run-control case</a></li>

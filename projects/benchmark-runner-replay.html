@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>Benchmark Runner &amp; Replay — Zhenpeng Liu</title>
-  <meta name="description" content="A run-control workflow that keeps task construction, offline replay, paid execution, and scoring distinguishable.">
+  <meta name="description" content="A run manager records which task version ran, what was sent to a model and how the answer was scored.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/benchmark-runner-replay.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,26 +28,26 @@
     <header class="catalog-masthead catalog-case-head">
       <div>
         <a class="case-back" href="./#benchmarks">← Benchmarks &amp; evaluation</a>
-        <p class="catalog-kicker">Methods case study</p>
+        <p class="catalog-kicker">Method note</p>
         <h1>Benchmark Runner &amp; Replay</h1>
-        <p>A run-control workflow that keeps task construction, offline replay, paid execution, and scoring distinguishable.</p>
+        <p>A run manager records which task version ran, what was sent to a model and how the answer was scored.</p>
       </div>
     </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
-        <li><h3>Bind an execution</h3><p>Record the input bundle, scorer, runtime, and run identity so later work uses the same contract.</p></li>
-        <li><h3>Checkpoint the build</h3><p>Store execution state at stage boundaries. Resume from the checkpoint after interruptions.</p></li>
+        <li><h3>Record what this run will use</h3><p>Record the input bundle, scorer, runtime, and run identity so later work uses the same contract.</p></li>
+        <li><h3>Save where the build stopped</h3><p>Store execution state at stage boundaries. Resume from the checkpoint after interruptions.</p></li>
         <li><h3>Validate before launching</h3><p>Use replay and no-op checks to inspect routing and package readiness. Require a separate decision for a live trial.</p></li>
-        <li><h3>Reconcile receipts</h3><p>Keep recorded artifacts, scoring receipts, and run failures distinguishable when aggregating results.</p></li>
+        <li><h3>Match calls, scores and failures</h3><p>Keep recorded artifacts, scoring receipts, and run failures distinguishable when aggregating results.</p></li>
       </ol>
     </section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
       <div><h2 id="evidence-title">Evidence</h2><p>The public TaskFactory engine demonstrates checkpointed orchestration and bounded call receipts. The Office demo provides examples of published task and trace artifacts.</p></div>
-      <div><h2>Scope</h2><p>This methods case summarizes the design. Private runtime topology, configuration, paid-run data, and unreleased packages stay private.</p></div>
+      <div><h2>Scope</h2><p>The TaskFactory demo exercises the run manager with simulated calls. A live deployment has its own provider and billing setup.</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
         <li><a class="portfolio-link" href="https://github.com/alex051107/agent-taskfactory-public" target="_blank" rel="noopener noreferrer">Public reference engine</a></li>
         <li><a class="portfolio-link" href="https://github.com/alex051107/office-demo-20261023" target="_blank" rel="noopener noreferrer">Example public trace packages</a></li>

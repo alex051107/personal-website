@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>MCP / ReAct Repair Lab — Zhenpeng Liu</title>
-  <meta name="description" content="A proposed test bed for checking how a tool-using agent repairs invalid calls and handles missing evidence.">
+  <meta name="description" content="A proposed test for whether an agent can recover from a bad tool call or stop when the evidence it needs is missing.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/tool-call-repair-lab.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,13 +28,13 @@
     <header class="catalog-masthead catalog-case-head">
       <div>
         <a class="case-back" href="./#ai-tools">← AI tools &amp; workflows</a>
-        <p class="catalog-kicker">Design proposal</p>
+        <p class="catalog-kicker">Research proposal</p>
         <h1>MCP / ReAct Repair Lab</h1>
-        <p>A proposed test bed for checking how a tool-using agent repairs invalid calls and handles missing evidence.</p>
+        <p>A proposed test for whether an agent can recover from a bad tool call or stop when the evidence it needs is missing.</p>
       </div>
     </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
         <li><h3>Define a tool contract</h3><p>Specify the required arguments, known fixture inputs, and expected outputs for a bounded tool.</p></li>
         <li><h3>Create controlled failures</h3><p>Use harmless synthetic examples such as a missing field or an empty tool response.</p></li>
@@ -44,10 +44,10 @@
     </section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
       <div><h2 id="evidence-title">Evidence</h2><p>The project is recorded as a design direction in the project portfolio notes. The linked case below is an independently runnable example of evidence-oriented checking.</p></div>
-      <div><h2>Scope</h2><p>Design proposal. The case does not claim a shipped runtime, scored agent evaluation, or production deployment.</p></div>
+      <div><h2>Scope</h2><p>This is a design proposal. The tests described here are proposed.</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
         <li><a class="portfolio-link" href="benchmark-qa-demo.html">Related offline checker</a></li>
         <li><a class="portfolio-link" href="./#ai-tools">Browse ai tools &amp; workflows <span aria-hidden="true">↗</span></a></li>

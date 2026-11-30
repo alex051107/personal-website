@@ -3,28 +3,28 @@
     "slug": "taskfactory",
     "group": "benchmarks",
     "title": "TaskFactory",
-    "status": "Public engine",
-    "summary": "A LangGraph pipeline for building benchmark tasks, checking that they are fair, and routing failures back to the stage that caused them.",
+    "status": "Public implementation",
+    "summary": "I build and test tasks for AI agents and use the run records to see when a failure comes from the task, the scoring script or the agent.",
     "steps": [
       [
-        "Select the decision",
-        "Find a business rule that produces a plausible wrong answer if it is missed."
+        "Pick a rule worth testing",
+        "Find a business rule that changes the answer and a plausible mistake an agent might make."
       ],
       [
-        "Design the scorer",
-        "Build a reference answer and wrong-path controls. Check that independently produced gold records agree."
+        "Check the answer key",
+        "Score a correct answer and deliberately wrong answers. Compare independently prepared reference answers."
       ],
       [
-        "Build and review",
-        "Assemble the package. Blind review sees the solver-facing materials and looks for ambiguity, missing evidence, or giveaway wording."
+        "Review what the agent sees",
+        "Give a reviewer only the solver-facing files. Fix missing evidence, ambiguous instructions and clues that give the answer away."
       ],
       [
-        "Freeze and probe",
-        "Bind the inputs, instructions, and scorer to a version. Use probe traces to decide whether to revise the rule, scorer, or package."
+        "Run the fixed task and read the trace",
+        "Save the exact task and scorer versions. Use the run to decide whether to revise the rule, the scorer or the task files."
       ]
     ],
-    "evidence": "The public repository contains the typed graph, scripted model adapters, and synthetic fixtures. It documents checkpoints, repair limits, and provider-call receipts.",
-    "scope": "The public engine demonstrates orchestration on synthetic tasks. The research deployment is described separately in the repository.",
+    "evidence": "In a separate spreadsheet study, I audited scoring behavior across 432 saved workbook submissions. After fixes to how the scorer read layouts and located evidence, 83 submissions moved from zero to a positive score. Those scores came from rechecking the same files.",
+    "scope": "The score changes measure the effect of a scorer repair on saved submissions. The public engine demonstrates execution and lesson-review rules with synthetic fixtures.",
     "links": [
       [
         "Engine and tests",
@@ -33,6 +33,14 @@
       [
         "Architecture",
         "https://github.com/alex051107/agent-taskfactory-public/blob/main/docs/ARCHITECTURE.md"
+      ],
+      [
+        "How tasks are scored",
+        "https://github.com/alex051107/agent-taskfactory-public/blob/main/docs/EVALUATION.md"
+      ],
+      [
+        "The workbook scoring audit",
+        "workbook-scorer-audit.html"
       ]
     ],
     "image": [
@@ -40,21 +48,47 @@
       "Concept artwork of a task production line with a blind-review station and a returning rail",
       1200,
       800
+    ],
+    "notes": [
+      {
+        "id": "example",
+        "title": "What a task looks like",
+        "body": [
+          "Imagine a spreadsheet with an order for $100 and a $20 refund. The agent needs to report $80 in net sales and show where that number came from. A workbook that reports $100 has missed the refund. A workbook that calculates $80 also needs to get credit when its layout meets the task requirements.",
+          "I use a correct workbook and intentionally wrong ones to test the scorer before looking at a model’s score. When a correct value is overlooked, I fix the scorer and recheck the same file."
+        ]
+      },
+      {
+        "id": "harness",
+        "title": "What happens when a call times out",
+        "body": [
+          "The agent harness is the software around the model that manages tools, state and limits. TaskFactory stores a checkpoint so it can resume after an interruption. It also records a paid call before sending it, so a worker can tell what has already been attempted.",
+          "If the provider may have processed a call before the timeout, the run waits for reconciliation. A retry could otherwise duplicate the charge or give the same benchmark attempt two different answers."
+        ]
+      },
+      {
+        "id": "learning",
+        "title": "A practical RSI question",
+        "body": [
+          "For recursive self-improvement (RSI), I’m interested in whether evidence from one run can improve later runs. TaskFactory records the failure and can propose a reusable hint. The hint is checked on several tasks and needs human approval. Each new run records the exact hint version it used. The blind reviewer works from the task files alone.",
+          "The public tests check these rules on synthetic cases. To measure improvement, I would compare the same agent with and without approved hints on task families kept out of hint development, under the same budget. I would track score gains, whether hints leak answers and whether the system rejects valid hard tasks. This experiment would measure changes to the workflow around the model."
+        ]
+      }
     ]
   },
   {
     "slug": "excelbench",
     "group": "benchmarks",
     "title": "ExcelBench A/B/C",
-    "status": "Public sample release",
-    "summary": "A spreadsheet-agent benchmark with separate tracks for formula modeling, data analysis, and document-to-workbook extraction.",
+    "status": "Public example",
+    "summary": "Evaluates spreadsheet agents across three separate tracks covering calculations, data analysis and turning documents into workbooks.",
     "steps": [
       [
         "Choose the task family",
         "Start with the source material and identify the business decision the workbook must support."
       ],
       [
-        "Specify the artifact",
+        "Define the workbook to submit",
         "Define expected formulas, tables, provenance, units, and output format for the selected track."
       ],
       [
@@ -66,8 +100,8 @@
         "Read the scores together with the scorer version, reference answers, and traces for that task."
       ]
     ],
-    "evidence": "The public Office demo includes three task packages, one per track, and a recorded pass@1 for each of three systems. The three reference workbooks are linked through the release.",
-    "scope": "This sample documents three tasks under a particular scorer. It does not estimate repeated-trial reliability for the larger benchmark.",
+    "evidence": "The public Office demo contains three tasks, their reference workbooks and one recorded attempt per system on each task.",
+    "scope": "The public release covers three tasks and one recorded attempt per system on each task. Repeated trials would be needed to estimate reliability across the benchmark.",
     "links": [
       [
         "Public task packages and recorded scores",
@@ -97,11 +131,11 @@
     "slug": "spreadsheet-task-production",
     "group": "benchmarks",
     "title": "Source-led Spreadsheet Task Production",
-    "status": "Methods case study",
-    "summary": "A task-production workflow that starts with a real spreadsheet decision and checks whether a benchmark can distinguish the intended rule from plausible alternatives.",
+    "status": "Method note",
+    "summary": "I turn a real spreadsheet decision into a test, then check whether the scoring rules tell a correct answer from a plausible mistake.",
     "steps": [
       [
-        "Admit the source material",
+        "Check the source material",
         "Check that the underlying materials support the requested calculation, analysis, or extraction before drafting the prompt."
       ],
       [
@@ -118,7 +152,7 @@
       ]
     ],
     "evidence": "The Office demo provides produced examples across three task families. The public TaskFactory engine provides a separate example of explicit blind review, a freeze, and repair routing.",
-    "scope": "The case describes task-production methods. It does not report unreleased trial outcomes or current research delivery counts.",
+    "scope": "The examples show how a task is built and reviewed. The public Office demo reports results for its own three tasks.",
     "links": [
       [
         "Public sample packets",
@@ -138,8 +172,8 @@
     "slug": "excelbench-modeling",
     "group": "benchmarks",
     "title": "ExcelBench A · Modeling",
-    "status": "Public task example",
-    "summary": "A workbook case built around a professional calculation rule, with expected values, units, and layout checked separately.",
+    "status": "Public example",
+    "summary": "An electricity-regulation example tests whether an agent can apply the right calculation and report the results with the right units.",
     "steps": [
       [
         "Read the source rule",
@@ -179,8 +213,8 @@
     "slug": "excelbench-analysis",
     "group": "benchmarks",
     "title": "ExcelBench B · Analysis",
-    "status": "Public task example",
-    "summary": "A financial-statement case that asks an agent to turn source records into a structured, checkable workbook.",
+    "status": "Public example",
+    "summary": "Can an agent turn financial statements into a workbook whose numbers and source references someone can check?",
     "steps": [
       [
         "Read the financial inputs",
@@ -220,8 +254,8 @@
     "slug": "excelbench-documents",
     "group": "benchmarks",
     "title": "ExcelBench C · Documents",
-    "status": "Public task example",
-    "summary": "A document-to-workbook case that turns municipal finance materials into a structured register with source references.",
+    "status": "Public example",
+    "summary": "The task asks an agent to turn municipal finance documents into a workbook and cite where each requested value came from.",
     "steps": [
       [
         "Review the document packet",
@@ -261,11 +295,11 @@
     "slug": "workbook-scorer-audit",
     "group": "benchmarks",
     "title": "Workbook Scorer Audit",
-    "status": "Methods case study",
-    "summary": "A scoring audit that distinguishes a genuinely incorrect workbook from a correct result the evaluator failed to locate.",
+    "status": "Method note",
+    "summary": "Some workbooks scored zero because the scorer missed a value that was already there. I traced those failures and rechecked the saved answers.",
     "steps": [
       [
-        "Pin the evidence",
+        "Save the answer and scorer version",
         "Record the exact answer artifact, package version, and scorer version before comparing scores."
       ],
       [
@@ -273,16 +307,16 @@
         "Follow the failing criterion to the expected sheet, cell, or evidence location. Check whether an equivalent result is present."
       ],
       [
-        "Replay one answer",
+        "Score the same answer again",
         "Score the same artifact with both evaluator versions to isolate the effect of the scorer revision."
       ],
       [
-        "Turn the finding into a regression",
+        "Add a test for the fix",
         "Keep the revised reader paired with a fixture that still rejects substantively wrong workbooks."
       ]
     ],
-    "evidence": "TaskFactory’s public README describes a retained-deliverable audit where some scores changed after workbook-layout and evidence-location read errors were fixed. The Office sample separately documents a versioned evaluator.",
-    "scope": "The public case describes audit mechanics. The underlying research workbooks and their case-level findings stay private.",
+    "evidence": "In the published audit of 432 saved workbook submissions, 83 that originally scored zero earned a positive score after the script was fixed. The team rescored existing answers without running the agent again.",
+    "scope": "The audit measures score changes on saved answers after a scoring-script fix. Model accuracy would need a separate check.",
     "links": [
       [
         "Public audit summary",
@@ -298,15 +332,15 @@
     "slug": "workbook-evaluation-review",
     "group": "benchmarks",
     "title": "Workbook Evaluation Review",
-    "status": "Methods case study",
-    "summary": "A review workflow that keeps workbook requirements, available reference files, scored records, and original answer artifacts aligned.",
+    "status": "Method note",
+    "summary": "I trace a workbook score back to the saved answer, the reference file and the exact version of the scoring code.",
     "steps": [
       [
-        "Inventory the inputs",
+        "List the required inputs",
         "Record the task instructions, reference workbook, and scorer for each version under review."
       ],
       [
-        "Reconcile the evidence",
+        "Match scores to saved workbooks",
         "Match a score to the original answer and version. Mark any score whose answer artifact cannot be retrieved."
       ],
       [
@@ -314,12 +348,12 @@
         "Re-score an existing workbook in the pinned evaluation environment with no new model generation."
       ],
       [
-        "Review comparability",
+        "Check which runs can be compared",
         "Keep task revisions, different sample counts, and absent records visible in the comparison."
       ]
     ],
     "evidence": "The published Office demo illustrates the reviewable package structure and separates release details, reference answers, and model results. A small portfolio example can be inspected independently of the larger review set.",
-    "scope": "This entry covers review and replay mechanics. It does not publish confidential review sets, task-level findings, or acceptance status.",
+    "scope": "The public example illustrates how to review and replay stored answers. Each published score is tied to its answer and evaluator version.",
     "links": [
       [
         "Public package structure",
@@ -335,15 +369,15 @@
     "slug": "benchmark-runner-replay",
     "group": "benchmarks",
     "title": "Benchmark Runner & Replay",
-    "status": "Methods case study",
-    "summary": "A run-control workflow that keeps task construction, offline replay, paid execution, and scoring distinguishable.",
+    "status": "Method note",
+    "summary": "A run manager records which task version ran, what was sent to a model and how the answer was scored.",
     "steps": [
       [
-        "Bind an execution",
+        "Record what this run will use",
         "Record the input bundle, scorer, runtime, and run identity so later work uses the same contract."
       ],
       [
-        "Checkpoint the build",
+        "Save where the build stopped",
         "Store execution state at stage boundaries. Resume from the checkpoint after interruptions."
       ],
       [
@@ -351,12 +385,12 @@
         "Use replay and no-op checks to inspect routing and package readiness. Require a separate decision for a live trial."
       ],
       [
-        "Reconcile receipts",
+        "Match calls, scores and failures",
         "Keep recorded artifacts, scoring receipts, and run failures distinguishable when aggregating results."
       ]
     ],
     "evidence": "The public TaskFactory engine demonstrates checkpointed orchestration and bounded call receipts. The Office demo provides examples of published task and trace artifacts.",
-    "scope": "This methods case summarizes the design. Private runtime topology, configuration, paid-run data, and unreleased packages stay private.",
+    "scope": "The TaskFactory demo exercises the run manager with simulated calls. A live deployment has its own provider and billing setup.",
     "links": [
       [
         "Public reference engine",
@@ -372,11 +406,11 @@
     "slug": "portable-benchmark-harness",
     "group": "benchmarks",
     "title": "Portable Benchmark Build Harness",
-    "status": "Methods case study",
-    "summary": "A portable build-and-review harness for moving a benchmark task from local construction to an independently checkable package.",
+    "status": "Method note",
+    "summary": "This build tool takes a task from local authoring through blind review and produces a package someone else can check.",
     "steps": [
       [
-        "Preflight the host",
+        "Check the computer can run the task",
         "Check that the expected runtime and evaluation dependencies are present before doing any work."
       ],
       [
@@ -388,12 +422,12 @@
         "Preserve the current package version and distinguish a runtime interruption from a task or review failure."
       ],
       [
-        "Verify a portable output",
+        "Check the handoff package",
         "Check the archive layout, expected artifacts, and evaluation entry point before handoff."
       ]
     ],
     "evidence": "This entry describes the harness design and uses the released Office demo as an example of what a versioned output package looks like.",
-    "scope": "Public methods summary. Runtime credentials, internal package instructions, and unreleased logs stay private.",
+    "scope": "This is a method note about building and transferring evaluation packages. The linked release shows the shape of a public package.",
     "links": [
       [
         "Example of a released task bundle",
@@ -409,15 +443,15 @@
     "slug": "legal-benchmark-qa",
     "group": "benchmarks",
     "title": "Legal Benchmark QA",
-    "status": "Fictional walkthrough",
-    "summary": "A fictional contract comparison that distinguishes a wrong answer from a task that was impossible to answer as written.",
+    "status": "Synthetic example",
+    "summary": "Uses a fictional contract comparison to show when a bad answer should lose credit and when a missing source should stop scoring.",
     "steps": [
       [
         "Write a verifiable prompt",
         "Supply both clause versions and ask for the direction of the change, the unchanged cadence, and citations."
       ],
       [
-        "Review blind",
+        "Try the task with the supplied files",
         "Answer using the supplied excerpts, then check whether each scoring criterion is supported."
       ],
       [
@@ -430,7 +464,7 @@
       ]
     ],
     "evidence": "The published example uses a reporting-day change from Monday to Wednesday and shows how omitting one clause changes the evaluation decision.",
-    "scope": "Fictional materials illustrate task quality control. They contain no client documents or legal advice.",
+    "scope": "The two contract excerpts are fictional. The example tests whether the task is answerable from the supplied text.",
     "links": [
       [
         "Public case and workflow diagram",
@@ -449,7 +483,7 @@
     "group": "benchmarks",
     "title": "Multi-turn Legal Evaluation",
     "status": "Synthetic example",
-    "summary": "A versioned evaluation for staged document review, where each answer is judged using the evidence available in its own round.",
+    "summary": "A fictional four-turn review shows how to score an answer using the documents the agent had when it wrote it.",
     "steps": [
       [
         "Turn 1 · Read the excerpt",
@@ -469,7 +503,7 @@
       ]
     ],
     "evidence": "This portfolio-only example shows why a criterion that relies on a later schedule belongs with the later answer. Keep the round, materials, and rubric version attached to its score.",
-    "scope": "The example is fictional. It illustrates an evaluation pattern and makes no claim about task deliveries, model performance, or legal outcomes.",
+    "scope": "The fictional example illustrates how to score a turn using the documents available at that point.",
     "links": [
       [
         "Related public legal QA example",
@@ -481,8 +515,8 @@
     "slug": "benchmark-qa-demo",
     "group": "benchmarks",
     "title": "Benchmark QA Demo",
-    "status": "Runnable offline demo",
-    "summary": "An offline checker that distinguishes a catalog record with zero available copies from a title that has no record.",
+    "status": "Public demo",
+    "summary": "A small offline checker tells the difference between a library title with zero copies and one that has no catalog entry.",
     "steps": [
       [
         "Validate fixtures",
@@ -497,7 +531,7 @@
         "Count every expected case in the denominator, including missing answers."
       ],
       [
-        "Write a diagnostic",
+        "Report what passed and why",
         "Emit a structured report or a nonzero input-error exit when the run cannot be scored."
       ]
     ],
@@ -514,8 +548,8 @@
     "slug": "spreadsheet-workflow-diagnostics",
     "group": "benchmarks",
     "title": "Spreadsheet Workflow Diagnostics",
-    "status": "Research design",
-    "summary": "A synthetic workflow shows how to locate where a spreadsheet first departed from a revised user requirement.",
+    "status": "Research proposal",
+    "summary": "A spreadsheet can look right in the end even if the agent used the wrong rule earlier. This example shows how to find that step.",
     "steps": [
       [
         "Record the requirement",
@@ -526,7 +560,7 @@
         "Retain the table after each operation so a reviewer can inspect the rows and fields used."
       ],
       [
-        "Find the first divergence",
+        "Find the first wrong step",
         "If the first filter uses the old gross-sales field, mark that operation as the earliest supported error."
       ],
       [
@@ -535,7 +569,7 @@
       ]
     ],
     "evidence": "The example shows how a wrong first operation can be visible even when a later step repairs the output. The example is synthetic and illustrates the proposed diagnosis.",
-    "scope": "Research design. It does not establish evaluator accuracy or cover requirement changes during spreadsheet execution.",
+    "scope": "The proposal covers a requirement revised before processing starts. Measuring how well the method detects errors would take a separate study.",
     "links": [
       [
         "Related benchmark checker",
@@ -548,14 +582,14 @@
     "group": "benchmarks",
     "title": "ProfiliTable Workflow Review",
     "status": "Upstream research review",
-    "summary": "A review of an existing tabular-agent benchmark, from operation selection to the resulting table and its comparison with a task-specific reference.",
+    "summary": "I reviewed how the upstream ProfiliTable benchmark chooses table operations and checks the final output.",
     "steps": [
       [
-        "Read the task contract",
+        "Read the task instructions",
         "Separate single-operation tasks from tasks represented as a multi-step data workflow."
       ],
       [
-        "Follow the operation route",
+        "Trace how the table changes",
         "Trace how the upstream runtime selects operators and passes intermediate tables between them."
       ],
       [
@@ -568,7 +602,7 @@
       ]
     ],
     "evidence": "The upstream repository documents its task modes and operator retrieval. This case concerns the review and interpretation of the evaluation workflow.",
-    "scope": "ProfiliTable is an upstream project. The portfolio entry describes a review of it and does not claim authorship of the upstream system.",
+    "scope": "ProfiliTable is an upstream project. My contribution here is the review of its workflow and evaluation.",
     "links": [
       [
         "Upstream implementation",
@@ -581,7 +615,7 @@
     "group": "ai-tools",
     "title": "EvidenceOps",
     "status": "Public MVP",
-    "summary": "Scientific evidence retrieval with source identity, citation checks, structured extraction, and review.",
+    "summary": "EvidenceOps gives a reviewer the passage behind a scientific claim, with enough context to check the value, unit and experimental conditions.",
     "steps": [],
     "evidence": null,
     "scope": null,
@@ -592,8 +626,8 @@
     "slug": "careplan",
     "group": "ai-tools",
     "title": "CarePlan",
-    "status": "Public synthetic harness",
-    "summary": "A controlled drafting workflow that applies eligibility rules and routes synthetic cases to human review.",
+    "status": "Public prototype",
+    "summary": "In this prototype, the model drafts from fictional cases. The backend avoids duplicate drafts on retries and a human makes the approval decision.",
     "steps": [],
     "evidence": null,
     "scope": null,
@@ -605,7 +639,7 @@
     "group": "ai-tools",
     "title": "Alta Lex Workflow Prototype",
     "status": "Public take-home prototype",
-    "summary": "An editor for defining compliance skills and linking them into a versioned review workflow with source citations.",
+    "summary": "A compliance team can define reusable checks, run them in order and trace a finding back to the original passage.",
     "steps": [
       [
         "Define a review skill",
@@ -625,7 +659,7 @@
       ]
     ],
     "evidence": "The public repository includes a demo video, requirements crosswalk, and validation notes for a take-home prototype.",
-    "scope": "The online demo can replay stored examples or show stage-to-stage data flow. It does not represent an operational compliance system.",
+    "scope": "The public take-home prototype shows how configured steps pass findings and citations to reviewers.",
     "links": [
       [
         "Source and validation",
@@ -641,19 +675,19 @@
     "slug": "career-agent-harness",
     "group": "ai-tools",
     "title": "Career Agent Harness",
-    "status": "Public synthetic harness",
-    "summary": "A local control plane that turns structured job-search state into a reviewed daily queue.",
+    "status": "Public prototype",
+    "summary": "A local job-search assistant checks deadlines and readiness, then suggests which steps to take today.",
     "steps": [
       [
         "Read local records",
         "Validate jobs, contacts, deadlines, activity, and evidence against explicit schemas."
       ],
       [
-        "Check freshness",
+        "Check deadlines and source dates",
         "Hold stale records and expired deadlines until their primary sources are verified."
       ],
       [
-        "Schedule eligible work",
+        "Prioritize ready tasks",
         "Prioritize time-sensitive assessments and interviews within a fixed daily capacity."
       ],
       [
@@ -662,7 +696,7 @@
       ]
     ],
     "evidence": "The public harness includes synthetic state and regression checks for readiness gaps, priorities, privacy, and state preservation.",
-    "scope": "The harness proposes work. External actions require human confirmation in the documented public implementation.",
+    "scope": "The demo proposes a queue for review. A person confirms any action that goes outside the local tool.",
     "links": [
       [
         "Harness and regression tests",
@@ -674,8 +708,8 @@
     "slug": "tool-call-repair-lab",
     "group": "ai-tools",
     "title": "MCP / ReAct Repair Lab",
-    "status": "Design proposal",
-    "summary": "A proposed test bed for checking how a tool-using agent repairs invalid calls and handles missing evidence.",
+    "status": "Research proposal",
+    "summary": "A proposed test for whether an agent can recover from a bad tool call or stop when the evidence it needs is missing.",
     "steps": [
       [
         "Define a tool contract",
@@ -695,7 +729,7 @@
       ]
     ],
     "evidence": "The project is recorded as a design direction in the project portfolio notes. The linked case below is an independently runnable example of evidence-oriented checking.",
-    "scope": "Design proposal. The case does not claim a shipped runtime, scored agent evaluation, or production deployment.",
+    "scope": "This is a design proposal. The tests described here are proposed.",
     "links": [
       [
         "Related offline checker",
@@ -708,7 +742,7 @@
     "group": "research",
     "title": "Dynamics Atlas Runtime",
     "status": "Public scientific harness",
-    "summary": "An agent runtime and compatibility checks for deciding whether two molecular datasets can support the same analysis.",
+    "summary": "An agent suggests a source. The software checks whether the two molecular datasets support the same analysis and records why it allowed or stopped the comparison.",
     "steps": [],
     "evidence": null,
     "scope": null,
@@ -720,7 +754,7 @@
     "group": "research",
     "title": "Dynamics Atlas · RelaxDB",
     "status": "Public data release",
-    "summary": "A literature atlas that links proposed alternate states in unbound proteins to published experimental evidence.",
+    "summary": "A literature atlas of alternate shapes in unbound proteins, with each interpretation linked to the experiments behind it.",
     "steps": [
       [
         "Collect the source evidence",
@@ -735,12 +769,12 @@
         "Keep the source, state attributes, decision, and uncertainty together so they can be inspected."
       ],
       [
-        "Release the slice",
+        "Publish the selected records",
         "Publish the records with provenance and describe the subset and limits of coverage."
       ]
     ],
     "evidence": "The public v0.1 release documents 42 RelaxDB proteins and separates yes, possible, and unknown calls.",
-    "scope": "The release describes the selected slice and a working definition of alternate apo states. It does not generalize to all proteins.",
+    "scope": "Release 0.1 covers 42 selected RelaxDB proteins under the project’s working definition of alternate states in unbound proteins.",
     "links": [
       [
         "Public dataset and records",
@@ -763,7 +797,7 @@
     "group": "research",
     "title": "HSP90 / LiGaMD",
     "status": "Public method and toolkit",
-    "summary": "A replica-aware route from molecular simulations to features compared with experimental pKoff labels.",
+    "summary": "I combine repeated HSP90 simulations and test whether their measurements help predict how quickly ligands detach in experiments.",
     "steps": [],
     "evidence": null,
     "scope": null,
@@ -775,7 +809,7 @@
     "group": "research",
     "title": "HSP90 System Preparation",
     "status": "Public lab tooling",
-    "summary": "A preparation pipeline for building consistent HSP90–ligand structures for molecular dynamics.",
+    "summary": "A set of tools prepares HSP90–ligand structures and checks that structure files match before a simulation.",
     "steps": [
       [
         "Start from a structural record",
@@ -808,7 +842,7 @@
     "group": "research",
     "title": "GaMD HPC Tooling",
     "status": "Public lab tooling",
-    "summary": "Scripts for organizing molecular-dynamics parameter sweeps and comparing boost-energy summaries across replicas.",
+    "summary": "Cluster scripts organize molecular-dynamics runs across parameter settings and summarize boost-energy summaries across replicas.",
     "steps": [
       [
         "Set up the sweep",
@@ -841,7 +875,7 @@
     "group": "research",
     "title": "TrpB MetaDynamics Replication",
     "status": "Public reproduction artifacts",
-    "summary": "A staged reproduction of a published enhanced-sampling study of TrpB conformational dynamics.",
+    "summary": "A replication project for a published TrpB study, with scripts and a saved result from one enhanced-sampling run.",
     "steps": [
       [
         "Prepare the system",
@@ -874,7 +908,7 @@
     "group": "research",
     "title": "TrpB Path Planning",
     "status": "Research proposal",
-    "summary": "A proposed comparison of direct and waypoint-based conformational paths for the TrpB communication domain.",
+    "summary": "I propose comparing a direct path between two TrpB structures with one that passes through a partly closed structure.",
     "steps": [
       [
         "Match the reference states",
@@ -907,14 +941,14 @@
     "group": "research",
     "title": "Curved Membrane Simulation",
     "status": "Public lab tooling",
-    "summary": "A workflow for preparing curved lipid systems, checking structure files, and configuring GROMACS jobs on a cluster.",
+    "summary": "These tools build curved membrane structures, check input files and prepare GROMACS jobs for a cluster.",
     "steps": [
       [
         "Generate a curved system",
         "Use the chosen membrane input to prepare a consistent spherical structure."
       ],
       [
-        "Normalize the handoff files",
+        "Standardize the simulation files",
         "Check coordinate formatting and molecule naming before the topology is consumed."
       ],
       [
@@ -927,7 +961,7 @@
       ]
     ],
     "evidence": "The public repository contains BUMPy construction scripts, GROMACS file fixers, scheduler examples, and error-log analysis.",
-    "scope": "The tooling supports simulation setup and troubleshooting. It does not claim a conclusion about curvature effects.",
+    "scope": "The repository documents structure preparation and job setup. Drawing conclusions about curvature effects would require separate simulation evidence.",
     "links": [
       [
         "Simulation preparation repository",
@@ -940,7 +974,7 @@
     "group": "applied",
     "title": "Exoplanet Data Challenge",
     "status": "Public team project",
-    "summary": "A Carolina Data Challenge project using NASA archive data to explore discovery methods and compare exoplanet candidates.",
+    "summary": "Our hackathon team used NASA records to compare how exoplanets are discovered and explore which candidates to examine further.",
     "steps": [
       [
         "Keep the raw snapshot",
@@ -973,7 +1007,7 @@
     "group": "applied",
     "title": "Bee Colony Forecasting",
     "status": "Earlier prototype",
-    "summary": "A documented prototype for aligning colony survey data with weather covariates and comparing forecasts over time.",
+    "summary": "An early forecasting prototype pairs bee colony surveys with weather records to compare forecasts over time.",
     "steps": [
       [
         "Collect survey and weather data",
@@ -1006,7 +1040,7 @@
     "group": "applied",
     "title": "Water Level Forecasting",
     "status": "Earlier prototype",
-    "summary": "A hydrology prototype for comparing time-series baselines on public river-gauge records.",
+    "summary": "An early hydrology prototype compares ways to forecast water levels from public river-gauge records.",
     "steps": [
       [
         "Ingest gauge observations",
@@ -1026,7 +1060,7 @@
       ]
     ],
     "evidence": "The public project notes describe USGS inputs, weather features, baselines, and the reporting interface.",
-    "scope": "This is an earlier project outline. It gives no guarantee of performance or reliability on unseen rivers or during extreme events.",
+    "scope": "This early outline documents the proposed comparison. Testing reliability on unseen rivers would require a separate evaluation.",
     "links": [
       [
         "Public project notes",
@@ -1039,14 +1073,14 @@
     "group": "applied",
     "title": "Virtual Screening Prototype",
     "status": "Earlier prototype",
-    "summary": "A historical project on keeping a computational screening workflow reproducible from candidate records to ranked output.",
+    "summary": "An early prototype keeps the inputs and assumptions alongside a computational ranking of candidates.",
     "steps": [
       [
         "Define comparable inputs",
         "Record candidate identifiers and keep the configuration with the source dataset."
       ],
       [
-        "Keep intermediate provenance",
+        "Record where each result came from",
         "Preserve associations between candidates, the methods that produced intermediate records, and the underlying inputs."
       ],
       [
@@ -1059,7 +1093,7 @@
       ]
     ],
     "evidence": "The public portfolio records this as an earlier prototype.",
-    "scope": "An archival methods entry. No experimental activity, safety, or efficacy claim is made here.",
+    "scope": "This archived project documents a computational ranking method. Experimental activity and safety would need separate evidence.",
     "links": [
       [
         "Public portfolio archive",

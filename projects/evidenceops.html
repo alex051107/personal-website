@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EvidenceOps Case Study — Zhenpeng Liu</title>
   <meta name="description" content="How EvidenceOps separates retrieval from scientific claim support, preserves source context, and reports a fixed 70-case synthetic evaluation.">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/evidenceops.html">
@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://alex051107.github.io/personal-website/images/project-visuals/evidenceops-editorial.jpg">
   <meta property="og:image:alt" content="Editorial model of a source passage remaining connected to a reviewed scientific claim">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
   <script defer src="../js/site-motion.js?v=a5743fd"></script>
   <script defer src="../js/project-films.js?v=e3c2a12"></script>
 </head>
@@ -42,7 +42,7 @@
             <a class="case-back" href="../projects/">← All projects</a>
             <p class="eyebrow">Engineering case study · Public MVP + local test build</p>
             <h1>EvidenceOps</h1>
-            <p class="case-hero__lead">Scientific decisions often turn on one exact sentence—a value, unit, and experimental condition—not a topic match. EvidenceOps keeps that claim attached to its source context until support checking and human review are complete.</p>
+            <p class="case-hero__lead">When I pull a claim from a paper, I want the reviewer to see the exact sentence that supports it. EvidenceOps searches documents the reviewer can access, attaches the source and its version, and checks the reported value, unit and experimental conditions before putting the claim up for review.</p>
             <div class="case-hero__actions">
               <a class="button button--primary" href="https://alex051107.github.io/evidenceops-public-mvp/" target="_blank" rel="noopener noreferrer">Open static console <span aria-hidden="true">↗</span></a>
               <a class="button" href="https://github.com/alex051107/evidenceops-public-mvp" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
@@ -87,7 +87,7 @@
       <section class="case-section section-shell" id="problem">
         <header class="case-section__label" data-reveal="rise">
           <p>01 / Problem</p>
-          <h2>A source is useful only when it supports the exact claim.</h2>
+          <h2>Can a reader find the passage behind a claim?</h2>
         </header>
         <div class="case-section__body prose" data-reveal="rise">
           <p>A search system can return a passage about the right protein, assay, or mechanism while the final answer changes a value, drops a unit, or borrows an experimental condition from somewhere else. The passage is relevant to the topic, but it does not support the sentence the system wants to release.</p>
@@ -102,7 +102,7 @@
       <section class="case-section case-section--tinted" id="system">
         <header class="case-section__label section-shell" data-reveal="rise">
           <p>02 / System</p>
-          <h2>Carry the evidence record through every stage.</h2>
+          <h2>How a claim reaches review</h2>
         </header>
         <div class="section-shell case-section__wide">
           <figure class="project-diagram" aria-labelledby="evidenceops-flow-caption" data-reveal="rise">
@@ -153,7 +153,7 @@
       <section class="case-section section-shell" id="decisions">
         <header class="case-section__label" data-reveal="rise">
           <p>03 / Decisions</p>
-          <h2>Three choices define the system boundary.</h2>
+          <h2>Three choices that keep the source attached</h2>
         </header>
         <div class="case-section__body decision-stack">
           <article class="decision-card" data-reveal="pop">
@@ -189,7 +189,7 @@
       <section class="case-section case-section--tinted" id="evaluation">
         <header class="case-section__label section-shell" data-reveal="rise">
           <p>04 / Evaluation</p>
-          <h2>A fixed test checks defined behavior.</h2>
+          <h2>How I checked extraction and citation</h2>
         </header>
         <div class="section-shell case-section__wide">
           <div class="metric-band" data-reveal="pop">
@@ -218,7 +218,7 @@
       <section class="case-section section-shell" id="scope">
         <header class="case-section__label" data-reveal="rise">
           <p>05 / Scope</p>
-          <h2>What the current result does and does not establish.</h2>
+          <h2>What the demo covers</h2>
         </header>
         <div class="case-section__body scope-grid">
           <article class="scope-card scope-card--current" data-reveal="pop">

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CarePlan Backend Case Study — Zhenpeng Liu</title>
   <meta name="description" content="How CarePlan keeps synthetic AI drafting behind deterministic rules, durable state, idempotency, and pharmacist-role review.">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/careplan.html">
@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://alex051107.github.io/personal-website/images/project-visuals/careplan-editorial.jpg">
   <meta property="og:image:alt" content="Editorial model of a synthetic order moving through rules, drafting, validation, and approval">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
   <script defer src="../js/site-motion.js?v=a5743fd"></script>
   <script defer src="../js/project-films.js?v=e3c2a12"></script>
 </head>
@@ -42,7 +42,7 @@
             <a class="case-back" href="../projects/">← All projects</a>
             <p class="eyebrow">Backend workflow case study · Synthetic prototype</p>
             <h1>CarePlan</h1>
-            <p class="case-hero__lead">In a biomedical workflow, generating a plausible draft is only one step. The application still has to enforce eligibility, durable state, retries, and who may decide. CarePlan tests that control flow with synthetic data.</p>
+            <p class="case-hero__lead">A draft can look ready even when the case fails an eligibility rule. CarePlan uses fictional orders to test the steps before a reviewer can approve a draft. The backend checks eligibility and keeps a retry from creating a second draft for the same order.</p>
             <div class="case-hero__actions">
               <a class="button button--primary" href="https://github.com/alex051107/projects/tree/main/careplan_workflow_harness" target="_blank" rel="noopener noreferrer">Open public harness <span aria-hidden="true">↗</span></a>
               <a class="button" href="#system">See control flow <span aria-hidden="true">↓</span></a>
@@ -87,7 +87,7 @@
       <section class="case-section section-shell" id="problem">
         <header class="case-section__label" data-reveal="rise">
           <p>01 / Problem</p>
-          <h2>Biomedical AI needs a controlled workflow around the draft.</h2>
+          <h2>What happens after the model writes a draft?</h2>
         </header>
         <div class="case-section__body prose" data-reveal="rise">
           <p>A model response can arrive late, use the wrong fields, repeat a previous request, or contain language that looks like an approval. If the application treats that response as the final record, a provider failure becomes a workflow failure.</p>
@@ -102,7 +102,7 @@
       <section class="case-section case-section--tinted" id="system">
         <header class="case-section__label section-shell" data-reveal="rise">
           <p>02 / System</p>
-          <h2>Model output enters a queue, not an approval state.</h2>
+          <h2>How a draft reaches a human reviewer</h2>
         </header>
         <div class="section-shell case-section__wide">
           <figure class="project-diagram" aria-labelledby="careplan-flow-caption" data-reveal="rise">
@@ -141,7 +141,7 @@
       <section class="case-section section-shell" id="decisions">
         <header class="case-section__label" data-reveal="rise">
           <p>03 / Decisions</p>
-          <h2>The backend owns the decisions that must repeat exactly.</h2>
+          <h2>How the backend handles permissions and retries</h2>
         </header>
         <div class="case-section__body decision-stack">
           <article class="decision-card" data-reveal="pop">
@@ -186,7 +186,7 @@
       <section class="case-section case-section--tinted" id="evaluation">
         <header class="case-section__label section-shell" data-reveal="rise">
           <p>04 / Evaluation</p>
-          <h2>Test the permission and state contract directly.</h2>
+          <h2>How I checked the approval rules</h2>
         </header>
         <div class="section-shell case-section__wide">
           <div class="metric-band metric-band--careplan" data-reveal="pop">
@@ -216,7 +216,7 @@
       <section class="case-section section-shell" id="scope">
         <header class="case-section__label" data-reveal="rise">
           <p>05 / Scope</p>
-          <h2>This is a backend control-flow prototype, not clinical software.</h2>
+          <h2>What the prototype covers</h2>
         </header>
         <div class="case-section__body scope-grid">
           <article class="scope-card scope-card--current" data-reveal="pop">

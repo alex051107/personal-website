@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>ProfiliTable Workflow Review — Zhenpeng Liu</title>
-  <meta name="description" content="A review of an existing tabular-agent benchmark, from operation selection to the resulting table and its comparison with a task-specific reference.">
+  <meta name="description" content="I reviewed how the upstream ProfiliTable benchmark chooses table operations and checks the final output.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/profilitable-review.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,24 +30,24 @@
         <a class="case-back" href="./#benchmarks">← Benchmarks &amp; evaluation</a>
         <p class="catalog-kicker">Upstream research review</p>
         <h1>ProfiliTable Workflow Review</h1>
-        <p>A review of an existing tabular-agent benchmark, from operation selection to the resulting table and its comparison with a task-specific reference.</p>
+        <p>I reviewed how the upstream ProfiliTable benchmark chooses table operations and checks the final output.</p>
       </div>
     </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
-        <li><h3>Read the task contract</h3><p>Separate single-operation tasks from tasks represented as a multi-step data workflow.</p></li>
-        <li><h3>Follow the operation route</h3><p>Trace how the upstream runtime selects operators and passes intermediate tables between them.</p></li>
+        <li><h3>Read the task instructions</h3><p>Separate single-operation tasks from tasks represented as a multi-step data workflow.</p></li>
+        <li><h3>Trace how the table changes</h3><p>Trace how the upstream runtime selects operators and passes intermediate tables between them.</p></li>
         <li><h3>Inspect the evaluator</h3><p>Check which form of output the evaluator compares and which semantic mistakes can survive successful execution.</p></li>
         <li><h3>Set a review boundary</h3><p>Treat semantic consistency and material rights as separate prerequisites for a pilot.</p></li>
       </ol>
     </section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
       <div><h2 id="evidence-title">Evidence</h2><p>The upstream repository documents its task modes and operator retrieval. This case concerns the review and interpretation of the evaluation workflow.</p></div>
-      <div><h2>Scope</h2><p>ProfiliTable is an upstream project. The portfolio entry describes a review of it and does not claim authorship of the upstream system.</p></div>
+      <div><h2>Scope</h2><p>ProfiliTable is an upstream project. My contribution here is the review of its workflow and evaluation.</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
         <li><a class="portfolio-link" href="https://github.com/alex051107/ProfiliTable" target="_blank" rel="noopener noreferrer">Upstream implementation</a></li>
         <li><a class="portfolio-link" href="./#benchmarks">Browse benchmarks &amp; evaluation <span aria-hidden="true">↗</span></a></li>

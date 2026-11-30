@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1ece0">
+  <meta name="theme-color" content="#f6f7f3">
   <title>TaskFactory — Zhenpeng Liu</title>
-  <meta name="description" content="A LangGraph pipeline for building benchmark tasks, checking that they are fair, and routing failures back to the stage that caused them.">
+  <meta name="description" content="I build and test tasks for AI agents and use the run records to see when a failure comes from the task, the scoring script or the agent.">
   <link rel="canonical" href="https://alex051107.github.io/personal-website/projects/taskfactory.html">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/styles.css?v=007c41c">
+  <link rel="stylesheet" href="../css/styles.css?v=4f9f70b">
 </head>
 <body class="case-page catalog-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,30 +28,36 @@
     <header class="catalog-masthead catalog-case-head">
       <div>
         <a class="case-back" href="./#benchmarks">← Benchmarks &amp; evaluation</a>
-        <p class="catalog-kicker">Public engine</p>
+        <p class="catalog-kicker">Public implementation</p>
         <h1>TaskFactory</h1>
-        <p>A LangGraph pipeline for building benchmark tasks, checking that they are fair, and routing failures back to the stage that caused them.</p>
+        <p>I build and test tasks for AI agents and use the run records to see when a failure comes from the task, the scoring script or the agent.</p>
+        <nav class="catalog-jumps" aria-label="Case study contents"><a class="portfolio-link" href="#example">What a task looks like</a><a class="portfolio-link" href="#harness">What happens when a call times out</a><a class="portfolio-link" href="#learning">A practical RSI question</a></nav>
       </div>
       <figure><img src="../images/project-visuals/taskfactory-portfolio.webp" alt="Concept artwork of a task production line with a blind-review station and a returning rail" width="1200" height="800" decoding="async"></figure>
     </header>
     <section class="catalog-section" aria-labelledby="workflow-title">
-      <div class="portfolio-section-head"><h2 id="workflow-title">Workflow</h2></div>
+      <div class="portfolio-section-head"><h2 id="workflow-title">How it works</h2></div>
       <ol class="catalog-steps" role="list">
-        <li><h3>Select the decision</h3><p>Find a business rule that produces a plausible wrong answer if it is missed.</p></li>
-        <li><h3>Design the scorer</h3><p>Build a reference answer and wrong-path controls. Check that independently produced gold records agree.</p></li>
-        <li><h3>Build and review</h3><p>Assemble the package. Blind review sees the solver-facing materials and looks for ambiguity, missing evidence, or giveaway wording.</p></li>
-        <li><h3>Freeze and probe</h3><p>Bind the inputs, instructions, and scorer to a version. Use probe traces to decide whether to revise the rule, scorer, or package.</p></li>
+        <li><h3>Pick a rule worth testing</h3><p>Find a business rule that changes the answer and a plausible mistake an agent might make.</p></li>
+        <li><h3>Check the answer key</h3><p>Score a correct answer and deliberately wrong answers. Compare independently prepared reference answers.</p></li>
+        <li><h3>Review what the agent sees</h3><p>Give a reviewer only the solver-facing files. Fix missing evidence, ambiguous instructions and clues that give the answer away.</p></li>
+        <li><h3>Run the fixed task and read the trace</h3><p>Save the exact task and scorer versions. Use the run to decide whether to revise the rule, the scorer or the task files.</p></li>
       </ol>
     </section>
+    <section class="catalog-note" id="example"><h2>What a task looks like</h2><div><p>Imagine a spreadsheet with an order for $100 and a $20 refund. The agent needs to report $80 in net sales and show where that number came from. A workbook that reports $100 has missed the refund. A workbook that calculates $80 also needs to get credit when its layout meets the task requirements.</p><p>I use a correct workbook and intentionally wrong ones to test the scorer before looking at a model’s score. When a correct value is overlooked, I fix the scorer and recheck the same file.</p></div></section>
+    <section class="catalog-note" id="harness"><h2>What happens when a call times out</h2><div><p>The agent harness is the software around the model that manages tools, state and limits. TaskFactory stores a checkpoint so it can resume after an interruption. It also records a paid call before sending it, so a worker can tell what has already been attempted.</p><p>If the provider may have processed a call before the timeout, the run waits for reconciliation. A retry could otherwise duplicate the charge or give the same benchmark attempt two different answers.</p></div></section>
+    <section class="catalog-note" id="learning"><h2>A practical RSI question</h2><div><p>For recursive self-improvement (RSI), I’m interested in whether evidence from one run can improve later runs. TaskFactory records the failure and can propose a reusable hint. The hint is checked on several tasks and needs human approval. Each new run records the exact hint version it used. The blind reviewer works from the task files alone.</p><p>The public tests check these rules on synthetic cases. To measure improvement, I would compare the same agent with and without approved hints on task families kept out of hint development, under the same budget. I would track score gains, whether hints leak answers and whether the system rejects valid hard tasks. This experiment would measure changes to the workflow around the model.</p></div></section>
     <section class="catalog-evidence" aria-labelledby="evidence-title">
-      <div><h2 id="evidence-title">Evidence</h2><p>The public repository contains the typed graph, scripted model adapters, and synthetic fixtures. It documents checkpoints, repair limits, and provider-call receipts.</p></div>
-      <div><h2>Scope</h2><p>The public engine demonstrates orchestration on synthetic tasks. The research deployment is described separately in the repository.</p></div>
+      <div><h2 id="evidence-title">Evidence</h2><p>In a separate spreadsheet study, I audited scoring behavior across 432 saved workbook submissions. After fixes to how the scorer read layouts and located evidence, 83 submissions moved from zero to a positive score. Those scores came from rechecking the same files.</p></div>
+      <div><h2>Scope</h2><p>The score changes measure the effect of a scorer repair on saved submissions. The public engine demonstrates execution and lesson-review rules with synthetic fixtures.</p></div>
     </section>
     <footer class="catalog-sources">
-      <h2>Explore further</h2>
+      <h2>Sources and related work</h2>
       <ul role="list">
         <li><a class="portfolio-link" href="https://github.com/alex051107/agent-taskfactory-public" target="_blank" rel="noopener noreferrer">Engine and tests</a></li>
         <li><a class="portfolio-link" href="https://github.com/alex051107/agent-taskfactory-public/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture</a></li>
+        <li><a class="portfolio-link" href="https://github.com/alex051107/agent-taskfactory-public/blob/main/docs/EVALUATION.md" target="_blank" rel="noopener noreferrer">How tasks are scored</a></li>
+        <li><a class="portfolio-link" href="workbook-scorer-audit.html">The workbook scoring audit</a></li>
         <li><a class="portfolio-link" href="./#benchmarks">Browse benchmarks &amp; evaluation <span aria-hidden="true">↗</span></a></li>
       </ul>
     </footer>
